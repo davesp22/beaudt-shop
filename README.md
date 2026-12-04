@@ -15,9 +15,8 @@ Boutique de Press On Nails auto-hébergée sur un Synology DS224+ : WordPress + 
 ## Démarrage rapide
 
 ```bash
-cd docker
-cp .env.example .env      # puis remplir les valeurs
-sudo docker compose up -d
+sudo bash scripts/init.sh <IP-du-NAS>   # crée .env, mots de passe et dossiers
+cd docker && sudo docker compose up -d
 ```
 
 Le guide complet pour le NAS est dans [docs/installation.md](docs/installation.md).

@@ -38,24 +38,28 @@ Pour les mises à jour du code plus tard : `sudo docker run --rm -it -v /volume1
 
 **Identifiants (options A et B).** Le dépôt est privé : Git demande ton nom d'utilisateur GitHub, puis un jeton à la place du mot de passe. Crée-le sur github.com > Settings > Developer settings > Personal access tokens > Fine-grained tokens, limité au dépôt `beaudt-shop`, droit « Contents : Read-only ».
 
-## 3. Configurer
+## 3. Préparer (une seule fois)
+
+Trouve l'adresse IP locale du NAS (Panneau de configuration > Réseau > Interface réseau, par exemple `192.168.1.10`), puis, depuis le dossier `beaudt-shop` :
 
 ```bash
-sudo cp .env.example .env
-sudo chmod 600 .env
-openssl rand -base64 24   # à lancer deux fois : DB_PASSWORD et DB_ROOT_PASSWORD
-sudo vi .env
+cd /volume1/docker/beaudt-shop
+sudo bash scripts/init.sh 192.168.1.10
 ```
 
-Pour la **phase privée** :
+Le script :
 
-- `SITE_URL=http://<ip-du-nas>:8088`
-- `BIND_ADDR=<ip-du-nas>` (le port 8088 ne doit **pas** être redirigé sur la box)
-- `WP_ENVIRONMENT=staging`
+- crée `docker/.env` pour la **phase privée** (`SITE_URL=http://<ip>:8088`, `BIND_ADDR=<ip>`, `WP_ENVIRONMENT=staging`) avec deux mots de passe de base de données aléatoires ;
+- crée `docker/data/db`, `docker/data/wordpress` et le dossier de sauvegarde avec les bons propriétaires (le Docker de Synology ne les crée pas tout seul) ;
+- ne touche pas à un `.env` existant si tu le relances.
+
+Le port 8088 ne doit **pas** être redirigé sur ta box : le site reste visible uniquement chez toi (ou via Tailscale).
+Sans `.env`, `docker compose` refuse maintenant de démarrer et rappelle de lancer ce script.
 
 ## 4. Démarrer
 
 ```bash
+cd /volume1/docker/beaudt-shop/docker
 sudo docker compose up -d
 sudo docker compose ps        # db doit être "healthy", wordpress "running"
 ```

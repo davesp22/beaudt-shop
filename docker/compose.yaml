@@ -8,10 +8,10 @@ services:
     image: mariadb:11.4
     restart: unless-stopped
     environment:
-      MARIADB_DATABASE: ${DB_NAME}
-      MARIADB_USER: ${DB_USER}
-      MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME:?manquant, lance d abord sudo bash scripts/init.sh}
+      MARIADB_USER: ${DB_USER:?manquant, lance d abord sudo bash scripts/init.sh}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?manquant, lance d abord sudo bash scripts/init.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?manquant, lance d abord sudo bash scripts/init.sh}
       MARIADB_AUTO_UPGRADE: "1"
     volumes:
       - ./data/db:/var/lib/mysql
@@ -65,7 +65,7 @@ services:
         define('WP_CACHE_KEY_SALT', 'beaudt_');
         /* Mémoire PHP */
         define('WP_MEMORY_LIMIT', '256M');
-      SITE_URL: ${SITE_URL}
+      SITE_URL: ${SITE_URL:?manquant, lance d abord sudo bash scripts/init.sh}
       WP_ENVIRONMENT: ${WP_ENVIRONMENT:-production}
       FORCE_SSL_ADMIN: ${FORCE_SSL_ADMIN:-0}
     volumes:
