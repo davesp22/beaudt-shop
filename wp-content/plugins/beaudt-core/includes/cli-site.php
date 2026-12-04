@@ -265,6 +265,16 @@ class Beaudt_Site_Command
         return "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . rtrim($li) . "</ul>\n<!-- /wp:list -->\n\n";
     }
 
+    private function table(array $rows): string
+    {
+        $head = array_shift($rows);
+        $html = '<thead><tr><th>' . implode('</th><th>', $head) . '</th></tr></thead><tbody>';
+        foreach ($rows as $row) {
+            $html .= '<tr><td>' . implode('</td><td>', $row) . '</td></tr>';
+        }
+        return "<!-- wp:table {\"className\":\"beaudt-price-table\"} -->\n<figure class=\"wp-block-table beaudt-price-table\"><table class=\"has-fixed-layout\">$html</tbody></table></figure>\n<!-- /wp:table -->\n\n";
+    }
+
     private function button(string $label, string $url, bool $external = false): string
     {
         $target = $external ? ' target="_blank" rel="noreferrer noopener"' : '';
@@ -312,6 +322,33 @@ class Beaudt_Site_Command
                     'Institut et retrait des commandes : Rte de Lossy 18A, 1782 Belfaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=Rte+de+Lossy+18A+1782+Belfaux" target="_blank" rel="noreferrer noopener">voir sur la carte</a>)',
                     'Ouvert du lundi au samedi ; retrait des commandes sur rendez-vous par WhatsApp',
                 ])],
+            'l-institut' => ['L’institut',
+                $this->p('Avant les Press On Nails, il y a l’institut : Tiphaine t’accueille à Belfaux, à dix minutes de Fribourg, pour des prestations soignées en onglerie et beauté du regard.')
+                . $this->h('Prestations')
+                . $this->ul([
+                    '<strong>Ongles gel et semi-permanent</strong> : pose complète, rallongement ou gainage sur ongles naturels.',
+                    '<strong>Nail art et déco</strong> : french, strass, effets chrome ou dessins à main levée.',
+                    '<strong>Cils et regard</strong> : rehaussement et teinture de cils.',
+                ])
+                . $this->h('Tarifs')
+                . $this->table([
+                    ['Prestation', 'Standard', 'Étudiant'],
+                    ['Pose complète (naturel)', '60.-', '55.-'],
+                    ['Pose complète rallongement', '65.-', '60.-'],
+                    ['Remplissage', '60.-', '55.-'],
+                    ['Dépose gel', '35.-', '30.-'],
+                    ['Vernis semi-permanent', '50.-', '45.-'],
+                    ['Dépose semi-permanent', '25.-', '25.-'],
+                    ['Rehaussement de cils', '55.-', ''],
+                    ['Teinture de cils', '35.-', ''],
+                    ['Rehaussement + teinture de cils', '65.-', ''],
+                    ['Rehaussement + soins de cils', '65.-', ''],
+                ])
+                . $this->p('Nail art par ongle : french 1.-, stickers 0.50 (4 offerts), strass, chrome ou or 0.50, effet pull 0.50, strass full ou nail art simple 1.50, nail art élaboré sur demande. Plus de 3 ongles cassés = prix d’une pose complète. Remplissage toutes les 3 à 4 semaines. Tarif étudiant ou apprenti sur présentation d’une carte valide.')
+                . $this->todo('vérifier que ces tarifs (repris de l’ancien site) sont toujours à jour.')
+                . $this->h('Prendre rendez-vous')
+                . $this->p('Écris-moi sur WhatsApp ou Instagram en précisant la prestation souhaitée. Ouvert du lundi au samedi, Rte de Lossy 18A, 1782 Belfaux. Paiement en espèces ou TWINT sur place.')
+                . $this->button('Prendre rendez-vous sur WhatsApp', 'https://wa.me/41791264831?text=' . rawurlencode('Bonjour, je souhaite prendre rendez-vous pour…'), true)],
             'livraison-et-retours' => ['Livraison et retours',
                 $this->h('Livraison')
                 . $this->p('La livraison par La Poste est offerte partout en Suisse. Tu peux aussi retirer ta commande gratuitement à l’institut à Belfaux, et y payer en espèces.')

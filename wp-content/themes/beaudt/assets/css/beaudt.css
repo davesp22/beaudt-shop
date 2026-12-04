@@ -378,3 +378,9 @@ header.wp-block-template-part { position: sticky; top: -2rem; z-index: 50; }
 }
 .beaudt-announce p { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; line-height: 2rem; white-space: nowrap; }
 @media (max-width: 480px) { .beaudt-announce p { font-size: 0.68rem; letter-spacing: 0.04em; } }
+
+/* Tableau des tarifs (page L'institut) */
+.beaudt-price-table table { border-collapse: collapse; width: 100%; background: var(--bdt-glass); border-radius: 14px; overflow: hidden; }
+.beaudt-price-table th { background: rgba(197, 154, 90, 0.15); text-align: left; font-weight: 600; }
+.beaudt-price-table th, .beaudt-price-table td { padding: 0.6rem 0.9rem; border: 0; border-bottom: 1px solid var(--wp--preset--color--gold-light); }
+.beaudt-price-table td:not(:first-child), .beaudt-price-table th:not(:first-child) { text-align: right; white-space: nowrap; }
