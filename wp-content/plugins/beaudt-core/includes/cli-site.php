@@ -309,9 +309,9 @@ class Beaudt_Site_Command
                 . $this->ul([
                     '<a href="https://wa.me/41791264831" target="_blank" rel="noreferrer noopener">WhatsApp : +41 79 126 48 31</a>',
                     '<a href="https://www.instagram.com/beaudt_institut/" target="_blank" rel="noreferrer noopener">Instagram : @beaudt_institut</a>',
-                    'Institut et retrait des commandes : Rte de Lossy 18A, 1782 Belfaux',
-                ])
-                . $this->todo('horaires de retrait sur place.')],
+                    'Institut et retrait des commandes : Rte de Lossy 18A, 1782 Belfaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=Rte+de+Lossy+18A+1782+Belfaux" target="_blank" rel="noreferrer noopener">voir sur la carte</a>)',
+                    'Ouvert du lundi au samedi ; retrait des commandes sur rendez-vous par WhatsApp',
+                ])],
             'livraison-et-retours' => ['Livraison et retours',
                 $this->h('Livraison')
                 . $this->p('La livraison par La Poste est offerte partout en Suisse. Tu peux aussi retirer ta commande gratuitement à l’institut à Belfaux, et y payer en espèces.')

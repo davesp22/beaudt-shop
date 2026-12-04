@@ -42,3 +42,43 @@ add_action('wp_head', function () {
 // Retire les emojis WordPress (script inutile, chargé sur chaque page).
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
+
+// Aperçu de partage (WhatsApp, Instagram, Facebook) et description pour Google.
+// Sur une fiche produit : photo et texte court du produit ; ailleurs : image de partage du thème.
+add_action('wp_head', function () {
+    $title = wp_get_document_title();
+    $desc  = 'Press On Nails peints à la main par Tiphaine à Belfaux. Réutilisables, sur mesure, livraison offerte en Suisse.';
+    $image = get_theme_file_uri('assets/images/partage.jpg');
+    $type  = 'website';
+    if (function_exists('is_product') && is_product()) {
+        $product = wc_get_product(get_queried_object_id());
+        if ($product) {
+            $short = wp_strip_all_tags($product->get_short_description());
+            $desc  = $short !== '' ? $short : $desc;
+            $img   = wp_get_attachment_image_url($product->get_image_id(), 'large');
+            $image = $img ?: $image;
+            $type  = 'product';
+        }
+    } elseif (is_singular() && has_excerpt()) {
+        $desc = wp_strip_all_tags(get_the_excerpt());
+    }
+    $url = is_singular() ? get_permalink() : home_url(add_query_arg([], $GLOBALS['wp']->request ?? ''));
+    $tags = [
+        ['name', 'description', $desc],
+        ['property', 'og:locale', 'fr_CH'],
+        ['property', 'og:type', $type],
+        ['property', 'og:site_name', get_bloginfo('name')],
+        ['property', 'og:title', $title],
+        ['property', 'og:description', $desc],
+        ['property', 'og:url', $url],
+        ['property', 'og:image', $image],
+        ['name', 'twitter:card', 'summary_large_image'],
+    ];
+    foreach ($tags as [$attr, $key, $value]) {
+        printf('<meta %s="%s" content="%s">' . "\n", $attr, esc_attr($key), esc_attr($value));
+    }
+    // Icône d'onglet : le logo rond, tant qu'aucune icône n'est choisie dans l'admin.
+    if (!has_site_icon()) {
+        printf('<link rel="icon" href="%s" type="image/webp">' . "\n", esc_url(get_theme_file_uri('assets/images/logo.webp')));
+    }
+}, 5);
