@@ -11,6 +11,10 @@ Durée : environ 1 heure. Le site actuel reste en ligne pendant toute l'opérati
 
 ## 2. Récupérer le code
 
+DSM n'a pas Git par défaut (`git: command not found`). Trois façons de faire, au choix.
+
+**Option A : paquet Git Server (recommandé, une seule fois).** Centre de paquets > rechercher « Git Server » > Installer. Le paquet ajoute la commande `git` au NAS, sans rien exposer de plus. Ensuite :
+
 ```bash
 ssh <ton-utilisateur>@<ip-du-nas>
 cd /volume1/docker
@@ -18,9 +22,21 @@ sudo git clone https://github.com/davesp22/beaudt-shop.git
 cd beaudt-shop/docker
 ```
 
-Le dépôt est privé : Git demande ton nom GitHub et un jeton (github.com > Settings > Developer settings > Personal access tokens, droit « Contents: read » sur ce dépôt seulement).
+Si `sudo git` n'est toujours pas trouvé, ferme et rouvre la session SSH, ou utilise le chemin complet `sudo /var/packages/Git/target/bin/git`.
 
-Sans Git sur le NAS : télécharge l'archive ZIP du dépôt et dépose-la dans `/volume1/docker/beaudt-shop` avec File Station.
+**Option B : Git dans un conteneur, sans rien installer.**
+
+```bash
+cd /volume1/docker
+sudo docker run --rm -it -v /volume1/docker:/git alpine/git clone https://github.com/davesp22/beaudt-shop.git
+cd beaudt-shop/docker
+```
+
+Pour les mises à jour du code plus tard : `sudo docker run --rm -it -v /volume1/docker/beaudt-shop:/git alpine/git pull`.
+
+**Option C : archive ZIP, sans Git.** Sur github.com/davesp22/beaudt-shop (connecté à ton compte) : Code > Download ZIP. Décompresse-la dans `/volume1/docker/beaudt-shop` avec File Station. Il faudra refaire ce geste à chaque mise à jour du code.
+
+**Identifiants (options A et B).** Le dépôt est privé : Git demande ton nom d'utilisateur GitHub, puis un jeton à la place du mot de passe. Crée-le sur github.com > Settings > Developer settings > Personal access tokens > Fine-grained tokens, limité au dépôt `beaudt-shop`, droit « Contents : Read-only ».
 
 ## 3. Configurer
 
