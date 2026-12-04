@@ -42,7 +42,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
-    environment:
+    # Partagé avec wpcli : wp-config.php relit ces variables à chaque exécution,
+    # donc wpcli doit avoir les mêmes (Redis, SITE_URL…).
+    environment: &wp-env
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: ${DB_NAME}
       WORDPRESS_DB_USER: ${DB_USER}
@@ -88,15 +90,12 @@ services:
     image: wordpress:cli-php8.3
     profiles: ["tools"]
     user: "33:33"
-    depends_on: [db]
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
-      WORDPRESS_TABLE_PREFIX: ${TABLE_PREFIX:-bdt_}
+    depends_on: [db, redis]
+    environment: *wp-env
     volumes:
       - ./data/wordpress:/var/www/html
+      # WooCommerce dépasse la limite CLI par défaut (128 Mo)
+      - ./php/cli.ini:/usr/local/etc/php/conf.d/beaudt-cli.ini:ro
       - ../wp-content/themes/beaudt:/var/www/html/wp-content/themes/beaudt:ro
       - ../wp-content/plugins/beaudt-core:/var/www/html/wp-content/plugins/beaudt-core:ro
     networks: [backend, frontend]

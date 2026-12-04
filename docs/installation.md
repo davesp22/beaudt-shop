@@ -84,6 +84,8 @@ sudo docker compose --profile tools run --rm wpcli theme activate beaudt
 sudo docker compose --profile tools run --rm wpcli plugin activate beaudt-core
 ```
 
+Vérification : `sudo docker compose --profile tools run --rm wpcli plugin list` doit montrer woocommerce, redis-cache et beaudt-core en « active », et `... wpcli redis status` doit afficher « Status: Connected ».
+
 Les autres extensions (paiement, SMTP, SEO, sécurité) sont ajoutées en semaines 2 et 3, une par une.
 
 ## 5 bis. Réglages et premier test de la boutique
