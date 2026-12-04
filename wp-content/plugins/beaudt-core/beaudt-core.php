@@ -33,6 +33,7 @@ add_action('plugins_loaded', function () {
     require_once BEAUDT_CORE_DIR . 'includes/product-fields.php';
     if (defined('WP_CLI') && WP_CLI) {
         require_once BEAUDT_CORE_DIR . 'includes/cli-demo.php';
+        require_once BEAUDT_CORE_DIR . 'includes/cli-site.php';
     }
 
     // Attributs créés une seule fois par version de l'extension.

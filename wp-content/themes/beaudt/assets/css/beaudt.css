@@ -1,14 +1,5 @@
 /* Beaud't — ajustements au-delà de theme.json. Mobile d'abord. */
 
-/* Grille produits WooCommerce : photos carrées, sobres */
-.wc-block-grid__product-image img,
-.wp-block-woocommerce-product-image img,
-.woocommerce ul.products li.product img {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 4px;
-  background: var(--wp--preset--color--cream);
-}
 
 /* Badges (Nouveau, Best-seller, Édition limitée) */
 .beaudt-badge {
@@ -44,4 +35,143 @@
 
 @media (max-width: 480px) {
   .beaudt-sizes-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+}
+
+/* ---------- En-tête ---------- */
+.beaudt-header { position: sticky; top: 0; z-index: 50; }
+.admin-bar .beaudt-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .beaudt-header { top: 46px; } }
+.beaudt-logo a { text-decoration: none; color: var(--wp--preset--color--contrast); letter-spacing: 0.01em; }
+.beaudt-nav a { text-decoration: none; font-size: 0.95rem; }
+.beaudt-nav a:hover { color: var(--wp--preset--color--gold-deep); }
+
+/* ---------- Pied de page ---------- */
+.beaudt-footer-title { text-transform: uppercase; letter-spacing: 0.12em; font-family: var(--wp--preset--font-family--body); font-weight: 600; }
+.beaudt-footer-links { list-style: none; padding-left: 0; }
+.beaudt-footer-links li { margin: 0.35rem 0; }
+.beaudt-footer a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.beaudt-footer a:hover { color: var(--wp--preset--color--gold-deep); text-decoration: underline; }
+
+/* ---------- Accueil ---------- */
+.beaudt-eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--gold-deep);
+}
+.beaudt-hero { padding: clamp(2.5rem, 7vw, 6rem) var(--wp--preset--spacing--50); }
+.beaudt-hero-title { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; margin-top: 0; }
+.beaudt-lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 34rem; color: var(--wp--preset--color--muted); }
+.beaudt-hero-image img, .beaudt-rounded img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 200px 200px 16px 16px;
+  box-shadow: 0 20px 50px -25px rgba(74, 59, 50, 0.45);
+}
+.beaudt-rounded img { aspect-ratio: 1 / 1; border-radius: 16px; }
+
+.beaudt-reassurance { padding: 1.75rem var(--wp--preset--spacing--50); border-bottom: 1px solid var(--wp--preset--color--gold-light); }
+.beaudt-reassurance p { font-size: 0.9rem; color: var(--wp--preset--color--muted); margin: 0; }
+.beaudt-reassurance strong { display: inline-block; margin-bottom: 0.2rem; color: var(--wp--preset--color--contrast); font-weight: 600; }
+
+.beaudt-section { padding: clamp(3rem, 7vw, 5.5rem) var(--wp--preset--spacing--50); }
+.beaudt-section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-top: 0; }
+.beaudt-steps .wp-block-column { padding: 1.5rem; background: var(--wp--preset--color--base); border-radius: 16px; }
+.beaudt-step-number { font-family: var(--wp--preset--font-family--heading); font-size: 2.2rem; color: var(--wp--preset--color--gold); margin: 0; line-height: 1; }
+.beaudt-steps h3 { margin-top: 0.5rem; }
+
+/* ---------- Grilles produits (boutique, accueil, collections) ---------- */
+.woocommerce ul.products,
+.wc-block-product-template {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+}
+@media (min-width: 782px) {
+  .woocommerce ul.products.columns-3, .wc-block-product-template.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .woocommerce ul.products.columns-4, .wc-block-product-template.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .woocommerce ul.products, .wc-block-product-template { gap: 2.5rem 1.75rem; }
+}
+.woocommerce ul.products::before, .woocommerce ul.products::after { content: none !important; }
+.woocommerce ul.products li.product,
+.wc-block-product-template .wc-block-product {
+  width: auto !important;
+  margin: 0 !important;
+  float: none !important;
+  list-style: none;
+  text-align: left;
+  position: relative;
+}
+.woocommerce ul.products li.product img,
+.wc-block-product-template img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--wp--preset--color--cream);
+  margin-bottom: 0.9rem !important;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.woocommerce ul.products li.product a:hover img,
+.wc-block-product-template .wc-block-product:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -22px rgba(74, 59, 50, 0.5);
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce ul.products li.product .woocommerce-loop-category__title,
+.wc-block-product-template .wp-block-post-title {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1.1rem !important;
+  font-weight: 500;
+  color: var(--wp--preset--color--contrast);
+  text-align: left;
+  padding: 0 !important;
+  margin: 0 0 0.25rem !important;
+}
+.wc-block-product-template .wp-block-post-title a,
+.woocommerce ul.products li.product a { text-decoration: none; color: inherit; }
+.woocommerce ul.products li.product .price,
+.wc-block-product-template .wc-block-components-product-price {
+  display: block;
+  color: var(--wp--preset--color--muted) !important;
+  font-size: 0.95rem !important;
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+.woocommerce-loop-category__title .count { background: none; color: var(--wp--preset--color--muted); font-size: 0.85rem; }
+.woocommerce ul.products li.product .button,
+.wc-block-product-template .wp-block-button__link,
+.wc-block-product-template .add_to_cart_button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--wp--preset--color--contrast) !important;
+  background: transparent !important;
+  color: var(--wp--preset--color--contrast) !important;
+  border-radius: 999px !important;
+}
+.woocommerce ul.products li.product .button:hover,
+.wc-block-product-template .wp-block-button__link:hover {
+  background: var(--wp--preset--color--contrast) !important;
+  color: var(--wp--preset--color--base) !important;
+}
+.wc-block-product-template .wp-block-woocommerce-product-button { text-align: left; justify-content: flex-start; }
+/* Badge « Édition limitée » posé sur la photo dans les listes */
+.woocommerce ul.products li.product .beaudt-badge { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; }
+.woocommerce ul.products li.product .onsale { border-radius: 999px; background: var(--wp--preset--color--gold-deep); min-height: 0; min-width: 0; padding: 0.2rem 0.7rem; line-height: 1.5; }
+
+/* Texte provisoire à remplacer avant l'ouverture (pages créées par « wp beaudt site setup ») */
+.beaudt-todo {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--wp--preset--color--gold);
+  background: #fff8e6;
+  font-size: 0.9rem;
+  color: var(--wp--preset--color--contrast);
 }

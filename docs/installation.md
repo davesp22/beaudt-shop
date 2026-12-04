@@ -109,6 +109,19 @@ Puis, dans l'admin (`http://<IP-du-NAS>:8088/wp-admin`) :
 
 Les emails ne partent vraiment qu'une fois le SMTP configuré (semaine 3). D'ici là, la note « Échec de l'envoi » dans la commande est normale.
 
+## 5 ter. Vitrine Beaud't (pages, menu, réglages)
+
+```bash
+sudo docker compose --profile tools run --rm wpcli beaudt site setup
+```
+
+- Crée les pages en français (Accueil, Création sur mesure, Guide des tailles, À propos, Contact, Livraison et retours, CGV, Confidentialité, Mentions légales) et renomme les pages WooCommerce : `/boutique/`, `/panier/`, `/commande/`, `/mon-compte/`.
+- Règle la boutique pour la Suisse (CHF, fuseau Europe/Zurich, adresses `/produit/…` et `/collection/…`, compte cliente en français).
+- Met à la corbeille l'article « Bonjour tout le monde », la « Page d'exemple » et le commentaire d'exemple (récupérables).
+- Sans risque à relancer : une page existante n'est jamais écrasée. `--reset-pages` réécrit seulement les pages créées par la commande.
+
+Les passages encadrés en jaune « À compléter » sont à remplacer avant l'ouverture (Pages > Modifier). L'en-tête, le pied de page et l'accueil viennent du thème, dans le dépôt.
+
 ## 6. Sauvegardes
 
 Voir [sauvegardes.md](sauvegardes.md). À mettre en place **avant** toute mise en ligne.

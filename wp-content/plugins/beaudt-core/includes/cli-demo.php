@@ -101,6 +101,17 @@ class Beaudt_Demo_Command
             }
             WP_CLI::log("Créé : {$p['name']} (n° $id)" . ($image ? '' : ', sans image (GD absent)'));
         }
+        // Photo de chaque collection : celle de son premier produit de démo.
+        foreach ($cats as $term_id) {
+            if (get_term_meta($term_id, 'thumbnail_id', true)) {
+                continue;
+            }
+            $first = wc_get_products(['limit' => 1, 'status' => 'publish', 'return' => 'objects',
+                'category' => [get_term($term_id)->slug], 'meta_key' => self::META, 'meta_value' => 1]);
+            if ($first && $first[0]->get_image_id()) {
+                update_term_meta($term_id, 'thumbnail_id', $first[0]->get_image_id());
+            }
+        }
         WP_CLI::success('Démo prête. Pour tout supprimer : wp beaudt demo delete');
     }
 
