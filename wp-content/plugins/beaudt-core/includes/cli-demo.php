@@ -12,39 +12,40 @@ class Beaudt_Demo_Command
     private const META = '_beaudt_demo';
 
     private const COLLECTIONS = [
-        'demo-nude'      => 'Collection Nude',
-        'demo-fetes'     => 'Collection Fêtes',
-        'demo-sur-mesure'=> 'Sur mesure',
+        'demo-fetes'       => 'Fêtes',
+        'demo-nude-french' => 'Nude & French',
+        'demo-couleurs'    => 'Couleurs d’été',
     ];
 
+    // Photos réelles de sets de Tiphaine (thème Beaud't, assets/images). Prix et textes fictifs.
     private const PRODUCTS = [
         [
-            'slug' => 'demo-amande-rose-poudre', 'name' => 'Amande rose poudré', 'price' => '39.00',
-            'cat' => 'demo-nude', 'color' => [233, 196, 190],
-            'attrs' => ['forme' => 'Amande', 'longueur' => 'Moyenne', 'couleur' => 'Rose poudré', 'style' => 'Nude'],
-            'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '5 à 7 jours ouvrables',
-                '_beaudt_materiaux' => 'Gel (à confirmer)', '_beaudt_kit' => "10 ongles\nColle\nLime\nBâtonnet", '_beaudt_edition' => 'no'],
-        ],
-        [
-            'slug' => 'demo-french-chic', 'name' => 'French chic', 'price' => '42.00',
-            'cat' => 'demo-nude', 'color' => [245, 238, 228],
-            'attrs' => ['forme' => 'Carré', 'longueur' => 'Courte', 'couleur' => 'Blanc nacré', 'style' => 'French'],
-            'meta' => ['_beaudt_personnalisation' => 'couleur', '_beaudt_delai' => '5 à 7 jours ouvrables',
-                '_beaudt_materiaux' => 'Gel (à confirmer)', '_beaudt_kit' => "10 ongles\nColle\nLime", '_beaudt_edition' => 'no'],
-        ],
-        [
-            'slug' => 'demo-nuit-doree', 'name' => 'Nuit dorée', 'price' => '49.00',
-            'cat' => 'demo-fetes', 'color' => [197, 154, 90],
-            'attrs' => ['forme' => 'Coffin', 'longueur' => 'Longue', 'couleur' => 'Doré', 'style' => 'Paillettes'],
+            'slug' => 'demo-christmas-spirit', 'name' => 'Christmas Spirit', 'price' => '55.00',
+            'cat' => 'demo-fetes', 'photo' => 'set-christmas-spirit.webp', 'color' => [196, 120, 140],
+            'attrs' => ['forme' => 'Amande', 'longueur' => 'Moyenne', 'couleur' => 'Rose', 'style' => 'Nail art'],
             'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '7 à 10 jours ouvrables',
-                '_beaudt_materiaux' => 'Gel et paillettes (à confirmer)', '_beaudt_kit' => "10 ongles\nColle\nLime\nPochette", '_beaudt_edition' => 'yes'],
+                '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime\nBâtonnet", '_beaudt_edition' => 'no'],
         ],
         [
-            'slug' => 'demo-creation-sur-mesure', 'name' => 'Création sur mesure', 'price' => '65.00',
-            'cat' => 'demo-sur-mesure', 'color' => [122, 46, 58],
-            'attrs' => ['forme' => 'Stiletto', 'longueur' => 'Longue', 'couleur' => 'Bordeaux', 'style' => 'Nail art'],
-            'meta' => ['_beaudt_personnalisation' => 'sur-mesure', '_beaudt_delai' => '10 à 14 jours ouvrables',
-                '_beaudt_materiaux' => 'Selon le design (à confirmer)', '_beaudt_kit' => "10 ongles\nColle\nLime\nPochette", '_beaudt_edition' => 'no'],
+            'slug' => 'demo-cherry', 'name' => 'Cherry', 'price' => '45.00',
+            'cat' => 'demo-nude-french', 'photo' => 'set-cherry.webp', 'color' => [245, 238, 228],
+            'attrs' => ['forme' => 'Carré', 'longueur' => 'Courte', 'couleur' => 'Blanc', 'style' => 'French'],
+            'meta' => ['_beaudt_personnalisation' => 'couleur', '_beaudt_delai' => '5 à 7 jours ouvrables',
+                '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime", '_beaudt_edition' => 'no'],
+        ],
+        [
+            'slug' => 'demo-elegance-fetes', 'name' => 'Élégance & Fêtes', 'price' => '49.00',
+            'cat' => 'demo-fetes', 'photo' => 'set-elegance-fetes.webp', 'color' => [122, 46, 58],
+            'attrs' => ['forme' => 'Coffin', 'longueur' => 'Longue', 'couleur' => 'Rouge', 'style' => 'Paillettes'],
+            'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '7 à 10 jours ouvrables',
+                '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime\nPochette", '_beaudt_edition' => 'yes'],
+        ],
+        [
+            'slug' => 'demo-summer-vibes', 'name' => 'Summer Vibes', 'price' => '45.00',
+            'cat' => 'demo-couleurs', 'photo' => 'set-summer-vibes.webp', 'color' => [240, 110, 60],
+            'attrs' => ['forme' => 'Amande', 'longueur' => 'Moyenne', 'couleur' => 'Orange', 'style' => 'Nail art'],
+            'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '5 à 7 jours ouvrables',
+                '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime", '_beaudt_edition' => 'no'],
         ],
     ];
 
@@ -94,12 +95,12 @@ class Beaudt_Demo_Command
             $product->update_meta_data(self::META, 1);
             $id = $product->save();
 
-            $image = $this->placeholder($p['name'], $p['color'], $id);
+            $image = $this->photo($p['photo'], $p['name'], $id) ?: $this->placeholder($p['name'], $p['color'], $id);
             if ($image) {
                 $product->set_image_id($image);
                 $product->save();
             }
-            WP_CLI::log("Créé : {$p['name']} (n° $id)" . ($image ? '' : ', sans image (GD absent)'));
+            WP_CLI::log("Créé : {$p['name']} (n° $id)" . ($image ? '' : ', sans image'));
         }
         // Photo de chaque collection : celle de son premier produit de démo.
         foreach ($cats as $term_id) {
@@ -160,6 +161,33 @@ class Beaudt_Demo_Command
             $out[] = $attr;
         }
         return $out;
+    }
+
+    /** Copie une photo du thème Beaud't dans la médiathèque. */
+    private function photo(string $file, string $label, int $parent): int
+    {
+        $source = get_theme_root() . '/beaudt/assets/images/' . $file;
+        if (!is_readable($source)) {
+            return 0;
+        }
+        $upload = wp_upload_bits('demo-' . $file, null, (string) file_get_contents($source));
+        if (!empty($upload['error'])) {
+            WP_CLI::warning($upload['error']);
+            return 0;
+        }
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        $id = wp_insert_attachment([
+            'post_mime_type' => wp_check_filetype($upload['file'])['type'] ?: 'image/webp',
+            'post_title'     => '[DÉMO] ' . $label,
+            'post_status'    => 'inherit',
+        ], $upload['file'], $parent);
+        if (is_wp_error($id) || !$id) {
+            return 0;
+        }
+        wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $upload['file']));
+        update_post_meta($id, '_wp_attachment_image_alt', 'Set de Press On Nails ' . $label);
+        update_post_meta($id, self::META, 1);
+        return (int) $id;
     }
 
     /** Image carrée unie avec le nom et « DÉMO », générée avec GD. */

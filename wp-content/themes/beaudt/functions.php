@@ -13,7 +13,20 @@ add_action('wp_enqueue_scripts', function () {
         [],
         file_exists($path) ? (string) filemtime($path) : null
     );
+    $js = get_stylesheet_directory() . '/assets/js/beaudt.js';
+    wp_enqueue_script(
+        'beaudt',
+        get_stylesheet_directory_uri() . '/assets/js/beaudt.js',
+        [],
+        file_exists($js) ? (string) filemtime($js) : null,
+        ['in_footer' => true, 'strategy' => 'defer']
+    );
 });
+
+// Classe « js » posée tout de suite : les animations ne cachent rien si JavaScript est coupé.
+add_action('wp_head', function () {
+    echo "<script>document.documentElement.classList.add('js');</script>\n";
+}, 0);
 
 // Précharge les deux polices les plus utilisées (titre + texte courant).
 add_action('wp_head', function () {
