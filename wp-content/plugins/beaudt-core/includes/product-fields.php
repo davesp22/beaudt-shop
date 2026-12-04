@@ -116,7 +116,7 @@ add_action('woocommerce_single_product_summary', function () {
     $items = [
         __('Peint à la main à l’atelier, à Belfaux', 'beaudt-core'),
         $delai !== '' ? sprintf(__('Fabrication : %s', 'beaudt-core'), $delai) : '',
-        __('Envoi par la poste en Suisse ou retrait gratuit à Belfaux', 'beaudt-core'),
+        __('Livraison offerte en Suisse (La Poste) ou retrait gratuit à Belfaux', 'beaudt-core'),
         __('Paiement par TWINT, QR-facture ou espèces au retrait', 'beaudt-core'),
         sprintf(__('Tes tailles : <a href="%s">guide des tailles</a>', 'beaudt-core'), esc_url(home_url('/guide-des-tailles/'))),
     ];

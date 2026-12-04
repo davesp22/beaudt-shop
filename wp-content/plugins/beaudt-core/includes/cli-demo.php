@@ -20,28 +20,28 @@ class Beaudt_Demo_Command
     // Photos réelles de sets de Tiphaine (thème Beaud't, assets/images). Prix et textes fictifs.
     private const PRODUCTS = [
         [
-            'slug' => 'demo-christmas-spirit', 'name' => 'Christmas Spirit', 'price' => '55.00',
+            'slug' => 'demo-christmas-spirit', 'name' => 'Christmas Spirit', 'price' => '62.00',
             'cat' => 'demo-fetes', 'photo' => 'set-christmas-spirit.webp', 'color' => [196, 120, 140],
             'attrs' => ['forme' => 'Amande', 'longueur' => 'Moyenne', 'couleur' => 'Rose', 'style' => 'Nail art'],
             'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '7 à 10 jours ouvrables',
                 '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime\nBâtonnet", '_beaudt_edition' => 'no'],
         ],
         [
-            'slug' => 'demo-cherry', 'name' => 'Cherry', 'price' => '45.00',
+            'slug' => 'demo-cherry', 'name' => 'Cherry', 'price' => '52.00',
             'cat' => 'demo-nude-french', 'photo' => 'set-cherry.webp', 'color' => [245, 238, 228],
             'attrs' => ['forme' => 'Carré', 'longueur' => 'Courte', 'couleur' => 'Blanc', 'style' => 'French'],
             'meta' => ['_beaudt_personnalisation' => 'couleur', '_beaudt_delai' => '5 à 7 jours ouvrables',
                 '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime", '_beaudt_edition' => 'no'],
         ],
         [
-            'slug' => 'demo-elegance-fetes', 'name' => 'Élégance & Fêtes', 'price' => '49.00',
+            'slug' => 'demo-elegance-fetes', 'name' => 'Élégance & Fêtes', 'price' => '56.00',
             'cat' => 'demo-fetes', 'photo' => 'set-elegance-fetes.webp', 'color' => [122, 46, 58],
             'attrs' => ['forme' => 'Coffin', 'longueur' => 'Longue', 'couleur' => 'Rouge', 'style' => 'Paillettes'],
             'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '7 à 10 jours ouvrables',
                 '_beaudt_materiaux' => 'À confirmer', '_beaudt_kit' => "10 ongles\nColle\nLime\nPochette", '_beaudt_edition' => 'yes'],
         ],
         [
-            'slug' => 'demo-summer-vibes', 'name' => 'Summer Vibes', 'price' => '45.00',
+            'slug' => 'demo-summer-vibes', 'name' => 'Summer Vibes', 'price' => '52.00',
             'cat' => 'demo-couleurs', 'photo' => 'set-summer-vibes.webp', 'color' => [240, 110, 60],
             'attrs' => ['forme' => 'Amande', 'longueur' => 'Moyenne', 'couleur' => 'Orange', 'style' => 'Nail art'],
             'meta' => ['_beaudt_personnalisation' => 'collection', '_beaudt_delai' => '5 à 7 jours ouvrables',

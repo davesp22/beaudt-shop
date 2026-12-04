@@ -49,13 +49,14 @@ body::after {
 
 /* ---------- En-tête en verre ---------- */
 .beaudt-header {
-  position: sticky; top: 0; z-index: 50;
   background: rgba(255, 255, 255, 0.78) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.admin-bar .beaudt-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar .beaudt-header { top: 46px; } }
+/* L'en-tête reste visible au défilement ; le bandeau d'annonce (2rem) remonte hors de l'écran. */
+header.wp-block-template-part { position: sticky; top: -2rem; z-index: 50; }
+.admin-bar header.wp-block-template-part { top: calc(32px - 2rem); }
+@media (max-width: 782px) { .admin-bar header.wp-block-template-part { top: calc(46px - 2rem); } }
 .beaudt-brand { gap: 0.6rem !important; }
 .beaudt-brand-logo img {
   width: 42px; height: 42px; border-radius: 50%;
@@ -369,3 +370,11 @@ body::after {
 .beaudt-trust li::before { content: "✦"; color: var(--wp--preset--color--gold); margin-right: 0.5rem; }
 .woocommerce-tabs .shop_attributes th { font-weight: 600; color: var(--wp--preset--color--contrast); }
 .woocommerce-tabs .shop_attributes td, .woocommerce-tabs .shop_attributes th { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--wp--preset--color--gold-light); }
+
+/* Bandeau d'annonce au-dessus de l'en-tête */
+.beaudt-announce {
+  background: linear-gradient(90deg, #4a3b32, #6e543e, #4a3b32);
+  color: #f3e5c8; padding: 0 1rem; height: 2rem; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.beaudt-announce p { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; line-height: 2rem; white-space: nowrap; }
+@media (max-width: 480px) { .beaudt-announce p { font-size: 0.68rem; letter-spacing: 0.04em; } }

@@ -43,7 +43,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Livraison ou retrait à Belfaux</li>
+<li>Livraison offerte en Suisse</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -149,7 +149,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Ton set part par la poste, ou tu passes le récupérer à Belfaux. Tu n’as plus qu’à le poser toi-même.</p>
+<p>Ton set part par la poste, livraison offerte partout en Suisse, ou tu passes le récupérer à Belfaux. Tu n’as plus qu’à le poser toi-même.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -285,6 +285,12 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- wp:details {"className":"beaudt-faq-item"} -->
 <details class="wp-block-details beaudt-faq-item"><summary>Je ne connais pas mes tailles, comment faire ?</summary><!-- wp:paragraph -->
 <p>Suis le <a href="/guide-des-tailles/">guide des tailles</a> ou commande un kit de tailles. Tu peux ensuite les enregistrer dans ton compte pour toutes tes commandes.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Combien coûte la livraison ?</summary><!-- wp:paragraph -->
+<p>Rien : la livraison par La Poste est offerte partout en Suisse. Tu peux aussi récupérer ta commande gratuitement à Belfaux.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

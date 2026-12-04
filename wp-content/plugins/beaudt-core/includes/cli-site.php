@@ -203,6 +203,16 @@ class Beaudt_Site_Command
             update_option("woocommerce_local_pickup_{$instance}_settings", ['title' => 'Retrait gratuit à Belfaux', 'tax_status' => 'none', 'cost' => '']);
         }
 
+        // Livraison offerte en Suisse (les 7 CHF d'envoi sont compris dans le prix des sets)
+        $has_free = false;
+        foreach ($zone->get_shipping_methods() as $method) {
+            $has_free = $has_free || $method->id === 'free_shipping';
+        }
+        if (!$has_free) {
+            $instance = $zone->add_shipping_method('free_shipping');
+            update_option("woocommerce_free_shipping_{$instance}_settings", ['title' => 'Livraison offerte en Suisse (La Poste)', 'requires' => '', 'min_amount' => '0', 'ignore_discounts' => 'no']);
+        }
+
         // Espèces, uniquement avec le retrait sur place
         update_option('woocommerce_cod_settings', array_merge((array) get_option('woocommerce_cod_settings', []), [
             'enabled'            => 'yes',
@@ -212,7 +222,7 @@ class Beaudt_Site_Command
             'enable_for_methods' => ['local_pickup', 'pickup_location'],
             'enable_for_virtual' => 'no',
         ]));
-        WP_CLI::log('Retrait gratuit à Belfaux et paiement en espèces au retrait activés.');
+        WP_CLI::log('Livraison offerte en Suisse, retrait gratuit à Belfaux et espèces au retrait activés.');
     }
 
     /** Met à la corbeille l'article, la page et le commentaire d'exemple de WordPress. */
@@ -304,8 +314,8 @@ class Beaudt_Site_Command
                 . $this->todo('horaires de retrait sur place.')],
             'livraison-et-retours' => ['Livraison et retours',
                 $this->h('Livraison')
-                . $this->p('Les commandes sont envoyées par la poste en Suisse, ou à retirer gratuitement à l’institut à Belfaux.')
-                . $this->todo('tarifs et délais d’envoi (La Poste, lettre ou colis), seuil de livraison offerte.')
+                . $this->p('La livraison par La Poste est offerte partout en Suisse. Tu peux aussi retirer ta commande gratuitement à l’institut à Belfaux, et y payer en espèces.')
+                . $this->todo('délai d’acheminement habituel de La Poste et envoi suivi ou non.')
                 . $this->h('Délais de fabrication')
                 . $this->p('Chaque set est fabriqué à la main après réception du paiement. Le délai est indiqué sur chaque produit.')
                 . $this->h('Retours')
