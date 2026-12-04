@@ -140,7 +140,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Ton set part par la poste, ou tu passes le récupérer à l’institut. Tu n’as plus qu’à le poser toi-même.</p>
+<p>Ton set part par la poste, ou tu passes le récupérer à Belfaux. Tu n’as plus qu’à le poser toi-même.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

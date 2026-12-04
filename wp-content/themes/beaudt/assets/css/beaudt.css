@@ -175,3 +175,7 @@
   font-size: 0.9rem;
   color: var(--wp--preset--color--contrast);
 }
+
+/* Icône du compte dans l'en-tête */
+.beaudt-account-link { display: inline-flex; color: var(--wp--preset--color--contrast); }
+.beaudt-account-link:hover { color: var(--wp--preset--color--gold-deep); }
