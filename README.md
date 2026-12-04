@@ -15,7 +15,7 @@ Boutique de Press On Nails auto-hébergée sur un Synology DS224+ : WordPress + 
 ## Démarrage rapide
 
 ```bash
-sudo bash scripts/init.sh <IP-du-NAS>   # crée .env, mots de passe et dossiers
+sudo bash scripts/init.sh   # crée .env (IP détectée), mots de passe et dossiers
 cd docker && sudo docker compose up -d
 ```
 
