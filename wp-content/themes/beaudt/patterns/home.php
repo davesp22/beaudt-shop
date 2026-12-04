@@ -237,7 +237,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"beaudt-section-sub"} -->
-<p class="beaudt-section-sub">Gel, semi-permanent et nail art à main levée, réalisés à l’institut. Touche une photo pour l’agrandir.</p>
+<p class="beaudt-section-sub">Nail art peint à main levée : le même savoir-faire que dans chaque set. Touche une photo pour l’agrandir.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

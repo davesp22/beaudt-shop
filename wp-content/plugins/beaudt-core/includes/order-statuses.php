@@ -16,7 +16,7 @@ function beaudt_custom_statuses(): array
         'wc-prete' => [
             'label'   => __('Prête', 'beaudt-core'),
             'subject' => __('Ta commande est prête', 'beaudt-core'),
-            'message' => __('Ta commande est prête. Si tu as choisi le retrait sur place, tu peux passer la chercher à l\'institut ; sinon elle part très bientôt par la poste.', 'beaudt-core'),
+            'message' => __('Ta commande est prête. Si tu as choisi le retrait sur place, tu peux passer la chercher à Belfaux ; sinon elle part très bientôt par la poste.', 'beaudt-core'),
         ],
         'wc-expediee' => [
             'label'   => __('Expédiée', 'beaudt-core'),

@@ -175,8 +175,8 @@ class Beaudt_Site_Command
             ['enabled' => 'yes', 'title' => 'Retrait à Belfaux', 'tax_status' => 'none', 'cost' => '']
         ));
         $locations = (array) get_option('pickup_location_pickup_locations', []);
-        if (!array_filter($locations, fn($l) => ($l['name'] ?? '') === 'Institut Beaud’t')) {
-            $locations[] = ['name' => 'Institut Beaud’t', 'address' => $address,
+        if (!array_filter($locations, fn($l) => ($l['address']['address_1'] ?? '') === $address['address_1'])) {
+            $locations[] = ['name' => 'Beaud’t, Belfaux', 'address' => $address,
                 'details' => 'Retrait gratuit, moment à convenir par WhatsApp quand ta commande est prête.', 'enabled' => true];
             update_option('pickup_location_pickup_locations', array_values($locations));
         }
@@ -293,7 +293,7 @@ class Beaudt_Site_Command
                     '<strong>Tes tailles</strong> : suis le <a href="/guide-des-tailles/">guide des tailles</a> ou commande un kit de tailles.',
                     '<strong>Ton envie</strong> : envoie-moi une photo d’inspiration (Pinterest, Instagram) et tes préférences.',
                     '<strong>Ton set</strong> : je te confirme le prix et le délai, puis je le peins à la main.',
-                    '<strong>Réception</strong> : envoi par la poste ou retrait à l’institut à Belfaux.',
+                    '<strong>Réception</strong> : livraison offerte par la poste ou retrait gratuit à Belfaux.',
                 ])
                 . $this->todo('prix de départ et délai habituel d’un set sur mesure.')
                 . $this->button('Écrire sur WhatsApp', $wa, true)],
@@ -312,46 +312,35 @@ class Beaudt_Site_Command
                 . $this->h('Enregistre tes tailles')
                 . $this->p('Une fois connues, enregistre-les dans <a href="/mon-compte/mes-tailles/">Mon compte › Mes tailles</a> : elles seront utilisées pour toutes tes commandes.')],
             'a-propos' => ['À propos',
-                $this->p('Beaud’t, c’est l’onglerie de Tiphaine Beaud à Belfaux, à dix minutes de Fribourg. Chaque set de Press On Nails est peint à la main à l’atelier.')
+                $this->p('Beaud’t, c’est l’atelier de Tiphaine Beaud à Belfaux, à dix minutes de Fribourg. Chaque set de Press On Nails est peint à la main à l’atelier.')
                 . $this->todo('l’histoire de Tiphaine, sa formation, ce qui rend ses sets uniques, une photo d’elle ou de l’atelier.')],
             'contact' => ['Contact',
                 $this->p('Une question sur une commande, une taille ou un set sur mesure ? Le plus simple est de m’écrire sur WhatsApp ou Instagram.')
                 . $this->ul([
                     '<a href="https://wa.me/41791264831" target="_blank" rel="noreferrer noopener">WhatsApp : +41 79 126 48 31</a>',
                     '<a href="https://www.instagram.com/beaudt_institut/" target="_blank" rel="noreferrer noopener">Instagram : @beaudt_institut</a>',
-                    'Institut et retrait des commandes : Rte de Lossy 18A, 1782 Belfaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=Rte+de+Lossy+18A+1782+Belfaux" target="_blank" rel="noreferrer noopener">voir sur la carte</a>)',
+                    'Atelier et retrait des commandes : Rte de Lossy 18A, 1782 Belfaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=Rte+de+Lossy+18A+1782+Belfaux" target="_blank" rel="noreferrer noopener">voir sur la carte</a>)',
                     'Ouvert du lundi au samedi ; retrait des commandes sur rendez-vous par WhatsApp',
                 ])],
-            'l-institut' => ['L’institut',
-                $this->p('Avant les Press On Nails, il y a l’institut : Tiphaine t’accueille à Belfaux, à dix minutes de Fribourg, pour des prestations soignées en onglerie et beauté du regard.')
-                . $this->h('Prestations')
-                . $this->ul([
-                    '<strong>Ongles gel et semi-permanent</strong> : pose complète, rallongement ou gainage sur ongles naturels.',
-                    '<strong>Nail art et déco</strong> : french, strass, effets chrome ou dessins à main levée.',
-                    '<strong>Cils et regard</strong> : rehaussement et teinture de cils.',
-                ])
-                . $this->h('Tarifs')
+            'beaute-du-regard' => ['Beauté du regard',
+                $this->p('En plus de l’atelier Press On Nails, Tiphaine propose des soins du regard à Belfaux, à dix minutes de Fribourg : une courbure naturelle et un regard intense, sans mascara.')
+                . "<!-- wp:html -->\n<div class=\"beaudt-gallery beaudt-gallery-2\"><figure><img src=\"/wp-content/themes/beaudt/assets/images/regard-1.webp\" alt=\"Rehaussement de cils, résultat en gros plan\" loading=\"lazy\"></figure><figure><img src=\"/wp-content/themes/beaudt/assets/images/regard-2.webp\" alt=\"Cils rehaussés et teintés\" loading=\"lazy\"></figure></div>\n<!-- /wp:html -->\n\n"
+                . $this->h('Soins et tarifs')
                 . $this->table([
-                    ['Prestation', 'Standard', 'Étudiant'],
-                    ['Pose complète (naturel)', '60.-', '55.-'],
-                    ['Pose complète rallongement', '65.-', '60.-'],
-                    ['Remplissage', '60.-', '55.-'],
-                    ['Dépose gel', '35.-', '30.-'],
-                    ['Vernis semi-permanent', '50.-', '45.-'],
-                    ['Dépose semi-permanent', '25.-', '25.-'],
-                    ['Rehaussement de cils', '55.-', ''],
-                    ['Teinture de cils', '35.-', ''],
-                    ['Rehaussement + teinture de cils', '65.-', ''],
-                    ['Rehaussement + soins de cils', '65.-', ''],
+                    ['Soin', 'Prix'],
+                    ['Rehaussement de cils', 'CHF 55.-'],
+                    ['Teinture de cils', 'CHF 35.-'],
+                    ['Rehaussement de cils + teinture', 'CHF 65.-'],
+                    ['Rehaussement de cils + soin des cils', 'CHF 65.-'],
                 ])
-                . $this->p('Nail art par ongle : french 1.-, stickers 0.50 (4 offerts), strass, chrome ou or 0.50, effet pull 0.50, strass full ou nail art simple 1.50, nail art élaboré sur demande. Plus de 3 ongles cassés = prix d’une pose complète. Remplissage toutes les 3 à 4 semaines. Tarif étudiant ou apprenti sur présentation d’une carte valide.')
-                . $this->todo('vérifier que ces tarifs (repris de l’ancien site) sont toujours à jour.')
+                . $this->p('Pour un résultat optimal, viens les yeux démaquillés, sans mascara ni crème.')
                 . $this->h('Prendre rendez-vous')
-                . $this->p('Écris-moi sur WhatsApp ou Instagram en précisant la prestation souhaitée. Ouvert du lundi au samedi, Rte de Lossy 18A, 1782 Belfaux. Paiement en espèces ou TWINT sur place.')
-                . $this->button('Prendre rendez-vous sur WhatsApp', 'https://wa.me/41791264831?text=' . rawurlencode('Bonjour, je souhaite prendre rendez-vous pour…'), true)],
+                . $this->p('Écris-moi sur WhatsApp ou Instagram en précisant le soin souhaité. Ouvert du lundi au samedi, Rte de Lossy 18A, 1782 Belfaux.')
+                . $this->todo('durée de chaque soin et moyens de paiement sur place.')
+                . $this->button('Prendre rendez-vous sur WhatsApp', 'https://wa.me/41791264831?text=' . rawurlencode('Bonjour, je souhaite prendre rendez-vous pour un soin du regard'), true)],
             'livraison-et-retours' => ['Livraison et retours',
                 $this->h('Livraison')
-                . $this->p('La livraison par La Poste est offerte partout en Suisse. Tu peux aussi retirer ta commande gratuitement à l’institut à Belfaux, et y payer en espèces.')
+                . $this->p('La livraison par La Poste est offerte partout en Suisse. Tu peux aussi retirer ta commande gratuitement à Belfaux, et y payer en espèces.')
                 . $this->todo('délai d’acheminement habituel de La Poste et envoi suivi ou non.')
                 . $this->h('Délais de fabrication')
                 . $this->p('Chaque set est fabriqué à la main après réception du paiement. Le délai est indiqué sur chaque produit.')
