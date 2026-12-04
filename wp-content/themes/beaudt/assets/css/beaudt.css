@@ -1,0 +1,47 @@
+/* Beaud't — ajustements au-delà de theme.json. Mobile d'abord. */
+
+/* Grille produits WooCommerce : photos carrées, sobres */
+.wc-block-grid__product-image img,
+.wp-block-woocommerce-product-image img,
+.woocommerce ul.products li.product img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--wp--preset--color--cream);
+}
+
+/* Badges (Nouveau, Best-seller, Édition limitée) */
+.beaudt-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--wp--preset--color--gold-light);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--contrast);
+  background: var(--wp--preset--color--base);
+}
+
+/* Instructions de paiement manuel (TWINT, QR-facture) */
+.beaudt-payment-instructions {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--wp--preset--color--gold-light);
+  border-radius: 8px;
+  background: var(--wp--preset--color--cream);
+}
+.beaudt-payment-instructions strong { font-weight: 600; }
+
+/* Tailles dans le compte cliente */
+.beaudt-sizes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.beaudt-sizes-grid label { font-size: 0.8rem; color: var(--wp--preset--color--muted); }
+.beaudt-sizes-grid select { width: 100%; }
+
+@media (max-width: 480px) {
+  .beaudt-sizes-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+}

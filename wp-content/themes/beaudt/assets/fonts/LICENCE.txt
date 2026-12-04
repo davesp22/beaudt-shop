@@ -1,0 +1,3 @@
+Playfair Display et Poppins : SIL Open Font License 1.1 (https://openfontlicense.org).
+Fichiers woff2 (sous-ensemble latin) téléchargés depuis Google Fonts et servis localement,
+pour qu'aucune donnée de visiteuse ne soit transmise à Google.

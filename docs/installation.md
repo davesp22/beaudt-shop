@@ -14,9 +14,11 @@ Durée : environ 1 heure. Le site actuel reste en ligne pendant toute l'opérati
 ```bash
 ssh <ton-utilisateur>@<ip-du-nas>
 cd /volume1/docker
-sudo git clone https://github.com/<compte>/beaudt-shop.git
+sudo git clone https://github.com/davesp22/beaudt-shop.git
 cd beaudt-shop/docker
 ```
+
+Le dépôt est privé : Git demande ton nom GitHub et un jeton (github.com > Settings > Developer settings > Personal access tokens, droit « Contents: read » sur ce dépôt seulement).
 
 Sans Git sur le NAS : télécharge l'archive ZIP du dépôt et dépose-la dans `/volume1/docker/beaudt-shop` avec File Station.
 
@@ -61,6 +63,26 @@ sudo docker compose --profile tools run --rm wpcli plugin activate beaudt-core
 ```
 
 Les autres extensions (paiement, SMTP, SEO, sécurité) sont ajoutées en semaines 2 et 3, une par une.
+
+## 5 bis. Réglages et premier test de la boutique
+
+```bash
+W="sudo docker compose --profile tools run --rm wpcli"
+$W option update woocommerce_currency CHF
+$W option update woocommerce_default_country CH:FR
+$W option update woocommerce_price_num_decimals 2
+$W rewrite structure '/%postname%/' && $W rewrite flush
+```
+
+Puis, dans l'admin (`http://<IP-du-NAS>:8088/wp-admin`) :
+
+1. **WooCommerce > Réglages > Paiements > TWINT (manuel)** : activer, saisir le numéro TWINT et le nom affiché. La méthode reste cachée tant que le numéro est vide.
+2. **Produits > Ajouter** : un produit test, avec les attributs Forme, Longueur, Style et les champs du bloc Beaud't (délai, matériaux, kit, édition limitée).
+3. **Commande test** depuis un autre navigateur, avec un compte client : la page de remerciement et l'email montrent le montant, le numéro TWINT et la référence `BDT-<n°>`. La commande est « En attente ».
+4. **Mon compte > Mes tailles** : enregistrer des tailles (consentement obligatoire), puis les effacer.
+5. **Commandes** : passer la commande test en « En fabrication », puis « Prête », puis « Expédiée ». Chaque passage envoie un email à la cliente et ajoute une note dans la commande.
+
+Les emails ne partent vraiment qu'une fois le SMTP configuré (semaine 3). D'ici là, la note « Échec de l'envoi » dans la commande est normale.
 
 ## 6. Sauvegardes
 
