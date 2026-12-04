@@ -313,3 +313,59 @@ body::after {
   padding: 0.75rem 1rem; border-left: 3px solid var(--wp--preset--color--gold);
   background: #fff8e6; font-size: 0.9rem; color: var(--wp--preset--color--contrast);
 }
+
+/* ---------- Bandeau kit de tailles ---------- */
+.beaudt-sizekit {
+  position: relative; overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(74, 59, 50, 0.96), rgba(110, 84, 62, 0.94));
+  color: #fff;
+}
+.beaudt-sizekit::after {
+  content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(230, 211, 179, 0.35), transparent 70%);
+  pointer-events: none;
+}
+.beaudt-sizekit .beaudt-section-title { color: #fff; }
+.beaudt-sizekit p { color: rgba(255, 255, 255, 0.85); }
+.beaudt-sizekit .beaudt-eyebrow { background: transparent; border-color: rgba(230, 211, 179, 0.6); color: #e6d3b3; }
+.beaudt-sizekit .is-style-outline > .wp-block-button__link { background: transparent !important; border-color: #e6d3b3 !important; color: #fff !important; }
+.beaudt-sizekit .wp-block-button__link { width: 100%; text-align: center; }
+
+/* ---------- FAQ en accordéon ---------- */
+.beaudt-faq { display: grid; gap: 0.75rem; }
+.beaudt-faq-item {
+  padding: 0 1.25rem;
+  background: var(--bdt-glass); border: var(--bdt-border); border-radius: 14px;
+  box-shadow: var(--bdt-shadow); transition: border-color 0.3s ease;
+}
+.beaudt-faq-item[open] { border-color: var(--wp--preset--color--gold); }
+.beaudt-faq-item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 1.05rem 2rem 1.05rem 0; font-weight: 600;
+}
+.beaudt-faq-item summary::-webkit-details-marker { display: none; }
+.beaudt-faq-item summary::after {
+  content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-size: 1.4rem; font-weight: 300; color: var(--wp--preset--color--gold); transition: transform 0.3s ease;
+}
+.beaudt-faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.beaudt-faq-item p { margin: 0 0 1.1rem; color: var(--wp--preset--color--muted); }
+
+/* ---------- Fiche produit ---------- */
+.single-product .woocommerce-product-gallery img { border-radius: 18px; }
+.single-product .wp-block-woocommerce-product-image-gallery,
+.single-product .woocommerce-product-gallery { background: var(--bdt-glass); border: var(--bdt-border); border-radius: 22px; padding: 0.75rem; box-shadow: var(--bdt-shadow); }
+.single-product .product_title, .single-product .wp-block-post-title { font-size: clamp(2rem, 4vw, 2.8rem); }
+.single-product .price, .single-product .wc-block-components-product-price { color: var(--wp--preset--color--gold-deep) !important; font-size: 1.5rem !important; font-weight: 600; }
+.single-product .single_add_to_cart_button { background: var(--bdt-gold-grad) !important; color: var(--wp--preset--color--contrast) !important; border-radius: 999px !important; font-weight: 600; }
+.single-product .quantity input { border-radius: 999px; border: var(--bdt-border); }
+.beaudt-trust {
+  display: grid; gap: 0.5rem; margin: 1.25rem 0; padding: 1rem 1.25rem; list-style: none;
+  background: var(--bdt-glass); border: var(--bdt-border); border-radius: 14px; font-size: 0.9rem;
+}
+.beaudt-trust li { margin: 0; }
+.beaudt-trust li::before { content: "✦"; color: var(--wp--preset--color--gold); margin-right: 0.5rem; }
+.woocommerce-tabs .shop_attributes th { font-weight: 600; color: var(--wp--preset--color--contrast); }
+.woocommerce-tabs .shop_attributes td, .woocommerce-tabs .shop_attributes th { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--wp--preset--color--gold-light); }

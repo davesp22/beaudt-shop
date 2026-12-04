@@ -156,9 +156,41 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/guide-des-tailles/">Trouver mes tailles</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/boutique/">Choisir mon set</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"beaudt-section beaudt-reveal","layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-group alignfull beaudt-section beaudt-reveal"><!-- wp:group {"className":"beaudt-sizekit","layout":{"type":"default"}} -->
+<div class="wp-block-group beaudt-sizekit"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"62%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:62%"><!-- wp:paragraph {"className":"beaudt-eyebrow"} -->
+<p class="beaudt-eyebrow">Première commande ?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"beaudt-section-title"} -->
+<h2 class="wp-block-heading beaudt-section-title">Pas sûre de ta taille ?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Des ongles bien ajustés tiennent mieux et se voient moins. Mesure-toi en deux minutes avec le guide, ou commande un kit de tailles pour essayer avant ton premier set.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"38%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:38%"><!-- wp:buttons {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/guide-des-tailles/">Ouvrir le guide des tailles</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/mon-compte/mes-tailles/">Enregistrer mes tailles</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
@@ -218,6 +250,56 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <figure><img src="<?php echo $img('portfolio-noel.webp'); ?>" alt="Nuancier de vernis et capsules de Noël" loading="lazy"></figure>
 </div>
 <!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"beaudt-section beaudt-reveal","layout":{"type":"constrained","contentSize":"800px"}} -->
+<div class="wp-block-group alignfull beaudt-section beaudt-reveal"><!-- wp:group {"className":"beaudt-section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group beaudt-section-head"><!-- wp:paragraph {"className":"beaudt-eyebrow"} -->
+<p class="beaudt-eyebrow">Questions fréquentes</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"beaudt-section-title"} -->
+<h2 class="wp-block-heading beaudt-section-title">Pose, retrait et commande</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"beaudt-faq","layout":{"type":"default"}} -->
+<div class="wp-block-group beaudt-faq"><!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Comment poser mes Press On ?</summary><!-- wp:paragraph -->
+<p>Lave et sèche tes mains, repousse doucement les cuticules et dégraisse l’ongle. Choisis la bonne taille pour chaque doigt, applique la colle ou la pastille adhésive, puis appuie quelques secondes en partant de la cuticule. Le mode d’emploi est fourni dans chaque kit.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Comment les retirer sans abîmer mes ongles ?</summary><!-- wp:paragraph -->
+<p>Ne les arrache jamais. Laisse tremper tes doigts dans de l’eau tiède savonneuse avec un peu d’huile, puis soulève doucement le bord avec le bâtonnet. Ils se décollent tout seuls quand la colle est ramollie.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Puis-je les réutiliser ?</summary><!-- wp:paragraph -->
+<p>Oui. Retire les restes de colle ou de pastille, puis range ton set dans sa boîte. Avec un peu de soin, il se porte plusieurs fois.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Je ne connais pas mes tailles, comment faire ?</summary><!-- wp:paragraph -->
+<p>Suis le <a href="/guide-des-tailles/">guide des tailles</a> ou commande un kit de tailles. Tu peux ensuite les enregistrer dans ton compte pour toutes tes commandes.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Comment payer ?</summary><!-- wp:paragraph -->
+<p>Par TWINT ou par QR-facture depuis ton application bancaire. Ton set part en fabrication dès réception du paiement.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"beaudt-faq-item"} -->
+<details class="wp-block-details beaudt-faq-item"><summary>Puis-je récupérer ma commande sur place ?</summary><!-- wp:paragraph -->
+<p>Oui, le retrait à Belfaux est gratuit. On convient du moment ensemble par WhatsApp quand ton set est prêt.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"beaudt-section beaudt-insta beaudt-reveal","layout":{"type":"constrained","contentSize":"720px"}} -->
