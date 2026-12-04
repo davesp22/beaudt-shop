@@ -385,3 +385,10 @@ header.wp-block-template-part { position: sticky; top: -2rem; z-index: 50; }
 .beaudt-price-table th, .beaudt-price-table td { padding: 0.6rem 0.9rem; border: 0; border-bottom: 1px solid var(--wp--preset--color--gold-light); }
 .beaudt-price-table td:not(:first-child), .beaudt-price-table th:not(:first-child) { text-align: right; white-space: nowrap; }
 .beaudt-gallery.beaudt-gallery-2 { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin: 1.5rem auto; }
+
+/* Mention discrète des soins du regard en bas de l'accueil */
+.beaudt-regard-strip { padding-top: 0; }
+.beaudt-regard-card { padding: 1.25rem 1.5rem; align-items: center; gap: 1rem; }
+.beaudt-regard-card p { margin: 0; color: var(--wp--preset--color--muted); }
+.beaudt-regard-card strong { color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--heading); font-size: 1.15rem; }
+.beaudt-regard-card .wp-block-buttons { margin: 0; }

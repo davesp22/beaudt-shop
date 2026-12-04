@@ -323,3 +323,17 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"beaudt-section beaudt-regard-strip beaudt-reveal","layout":{"type":"constrained","contentSize":"900px"}} -->
+<div class="wp-block-group alignfull beaudt-section beaudt-regard-strip beaudt-reveal"><!-- wp:group {"className":"beaudt-glass beaudt-regard-card","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group beaudt-glass beaudt-regard-card"><!-- wp:paragraph -->
+<p><strong>Aussi à Belfaux : beauté du regard</strong><br>Rehaussement et teinture de cils, sur rendez-vous.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/beaute-du-regard/">Voir les soins cils</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
