@@ -82,3 +82,9 @@ add_action('wp_head', function () {
         printf('<link rel="icon" href="%s" type="image/webp">' . "\n", esc_url(get_theme_file_uri('assets/images/logo.webp')));
     }
 }, 5);
+
+// WooCommerce insère automatiquement son bloc « Compte client » dans l'en-tête des thèmes en blocs ;
+// connecté, il affiche l'avatar. Le thème a déjà sa propre icône de compte : on retire le bloc ajouté.
+add_filter('hooked_block_types', function ($hooked, $position, $anchor, $context) {
+    return array_values(array_diff($hooked, ['woocommerce/customer-account']));
+}, 20, 4);
