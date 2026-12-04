@@ -8,5 +8,7 @@ log "Téléchargement des nouvelles images"
 "${COMPOSE[@]}" pull db redis wordpress
 log "Redémarrage des conteneurs mis à jour"
 "${COMPOSE[@]}" up -d
+log "Vidage du cache Redis (modèles du thème, réglages)"
+"${COMPOSE[@]}" --profile tools run --rm wpcli cache flush || true
 "${COMPOSE[@]}" ps
 log "Pense à vérifier la boutique (accueil, fiche produit, commande test)."

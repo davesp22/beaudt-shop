@@ -56,6 +56,8 @@ services:
         define('WP_HOME', getenv('SITE_URL'));
         define('WP_SITEURL', getenv('SITE_URL'));
         define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT') ?: 'production');
+        /* Phase privée : pas de cache des modèles du thème, chaque git pull est visible tout de suite */
+        if (getenv('WP_ENVIRONMENT') === 'staging') { define('WP_DEVELOPMENT_MODE', 'theme'); }
         /* Sécurité */
         define('DISALLOW_FILE_EDIT', true);
         define('FORCE_SSL_ADMIN', getenv('FORCE_SSL_ADMIN') === '1');

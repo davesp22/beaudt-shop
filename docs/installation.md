@@ -120,6 +120,8 @@ sudo docker compose --profile tools run --rm wpcli beaudt site setup
 - Met à la corbeille l'article « Bonjour tout le monde », la « Page d'exemple » et le commentaire d'exemple (récupérables).
 - Sans risque à relancer : une page existante n'est jamais écrasée. `--reset-pages` réécrit seulement les pages créées par la commande.
 
+Après chaque `git pull` qui touche au thème, vide le cache : `$W cache flush` (inutile en phase privée, où le cache des modèles est désactivé).
+
 Les passages encadrés en jaune « À compléter » sont à remplacer avant l'ouverture (Pages > Modifier). L'en-tête, le pied de page et l'accueil viennent du thème, dans le dépôt.
 
 ## 6. Sauvegardes

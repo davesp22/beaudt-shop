@@ -44,6 +44,8 @@ class Beaudt_Site_Command
         $this->cleanup();
 
         WP_CLI::runcommand('rewrite flush', ['launch' => true, 'exit_error' => false]);
+        // Redis garde en cache la liste des modèles du thème : on la vide pour voir l'accueil à jour.
+        wp_cache_flush();
         WP_CLI::success('Site en place. Ouvre la page d’accueil pour vérifier.');
     }
 
