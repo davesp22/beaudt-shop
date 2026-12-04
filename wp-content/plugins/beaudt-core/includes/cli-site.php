@@ -41,6 +41,7 @@ class Beaudt_Site_Command
             update_option('page_for_posts', 0);
         }
         $this->privacy_page($reset);
+        $this->pickup_and_cash();
         $this->cleanup();
 
         WP_CLI::runcommand('rewrite flush', ['launch' => true, 'exit_error' => false]);
@@ -159,6 +160,61 @@ class Beaudt_Site_Command
         wp_update_post($data);
     }
 
+    /**
+     * Retrait gratuit à Belfaux et paiement en espèces, réservé au retrait.
+     * Utilise « Paiement à la livraison » de WooCommerce, renommé. Les envois postaux
+     * (tarifs encore inconnus) sont à ajouter dans WooCommerce > Réglages > Expédition.
+     */
+    private function pickup_and_cash(): void
+    {
+        $address = ['address_1' => 'Rte de Lossy 18A', 'city' => 'Belfaux', 'postcode' => '1782', 'state' => 'FR', 'country' => 'CH'];
+
+        // Retrait du checkout en blocs (méthode « pickup_location »)
+        update_option('woocommerce_pickup_location_settings', array_merge(
+            (array) get_option('woocommerce_pickup_location_settings', []),
+            ['enabled' => 'yes', 'title' => 'Retrait à Belfaux', 'tax_status' => 'none', 'cost' => '']
+        ));
+        $locations = (array) get_option('pickup_location_pickup_locations', []);
+        if (!array_filter($locations, fn($l) => ($l['name'] ?? '') === 'Institut Beaud’t')) {
+            $locations[] = ['name' => 'Institut Beaud’t', 'address' => $address,
+                'details' => 'Retrait gratuit, moment à convenir par WhatsApp quand ta commande est prête.', 'enabled' => true];
+            update_option('pickup_location_pickup_locations', array_values($locations));
+        }
+
+        // Retrait du checkout classique : méthode dans une zone « Suisse »
+        $zone = null;
+        foreach (WC_Shipping_Zones::get_zones() as $z) {
+            if ($z['zone_name'] === 'Suisse') {
+                $zone = new WC_Shipping_Zone($z['id']);
+            }
+        }
+        if (!$zone) {
+            $zone = new WC_Shipping_Zone();
+            $zone->set_zone_name('Suisse');
+            $zone->add_location('CH', 'country');
+            $zone->save();
+        }
+        $has_pickup = false;
+        foreach ($zone->get_shipping_methods() as $method) {
+            $has_pickup = $has_pickup || $method->id === 'local_pickup';
+        }
+        if (!$has_pickup) {
+            $instance = $zone->add_shipping_method('local_pickup');
+            update_option("woocommerce_local_pickup_{$instance}_settings", ['title' => 'Retrait gratuit à Belfaux', 'tax_status' => 'none', 'cost' => '']);
+        }
+
+        // Espèces, uniquement avec le retrait sur place
+        update_option('woocommerce_cod_settings', array_merge((array) get_option('woocommerce_cod_settings', []), [
+            'enabled'            => 'yes',
+            'title'              => 'Espèces au retrait à Belfaux',
+            'description'        => 'Tu paies en espèces quand tu viens chercher ta commande à Belfaux.',
+            'instructions'       => 'Ta commande est enregistrée. Tu paieras en espèces au retrait à Belfaux ; on convient du moment par WhatsApp.',
+            'enable_for_methods' => ['local_pickup', 'pickup_location'],
+            'enable_for_virtual' => 'no',
+        ]));
+        WP_CLI::log('Retrait gratuit à Belfaux et paiement en espèces au retrait activés.');
+    }
+
     /** Met à la corbeille l'article, la page et le commentaire d'exemple de WordPress. */
     private function cleanup(): void
     {
@@ -255,7 +311,7 @@ class Beaudt_Site_Command
                 . $this->h('Retours')
                 . $this->todo('conditions de retour et d’échange, en particulier pour les sets sur mesure et pour des raisons d’hygiène.')],
             'conditions-generales-de-vente' => ['Conditions générales de vente',
-                $this->todo('conditions générales de vente (commande, prix, paiement TWINT ou QR-facture, fabrication, livraison, retours, garantie, droit applicable). À faire relire avant l’ouverture.')],
+                $this->todo('conditions générales de vente (commande, prix, paiement TWINT, QR-facture ou espèces au retrait, fabrication, livraison, retours, garantie, droit applicable). À faire relire avant l’ouverture.')],
             'mentions-legales' => ['Mentions légales',
                 $this->h('Éditeur du site')
                 . $this->p('Beaud’t, Tiphaine Beaud<br>Rte de Lossy 18A, 1782 Belfaux, Suisse<br>Téléphone : +41 79 126 48 31<br>E-mail : tiphaine.beaud@hotmail.ch')
@@ -272,7 +328,7 @@ class Beaudt_Site_Command
             . $this->ul([
                 'Commandes : nom, adresses, e-mail et téléphone servent uniquement à traiter et livrer ta commande.',
                 'Tailles d’ongles : enregistrées dans ton compte seulement si tu y consens ; tu peux les effacer à tout moment dans Mon compte › Mes tailles.',
-                'Paiement : TWINT ou QR-facture ; aucune donnée bancaire n’est saisie sur le site.',
+                'Paiement : TWINT, QR-facture ou espèces au retrait ; aucune donnée bancaire n’est saisie sur le site.',
                 'Aucun outil publicitaire ni de mesure d’audience tiers.',
             ])
             . $this->todo('durée de conservation, cookies techniques de la boutique (panier, session), droits d’accès et de suppression selon la LPD suisse, contact.');

@@ -47,7 +47,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>TWINT ou QR-facture</li>
+<li>TWINT, QR-facture ou espèces</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->
@@ -290,7 +290,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 
 <!-- wp:details {"className":"beaudt-faq-item"} -->
 <details class="wp-block-details beaudt-faq-item"><summary>Comment payer ?</summary><!-- wp:paragraph -->
-<p>Par TWINT ou par QR-facture depuis ton application bancaire. Ton set part en fabrication dès réception du paiement.</p>
+<p>Par TWINT, par QR-facture depuis ton application bancaire, ou en espèces si tu viens chercher ta commande à Belfaux. Pour TWINT et la QR-facture, ton set part en fabrication dès réception du paiement.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
