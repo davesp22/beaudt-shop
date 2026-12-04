@@ -1,0 +1,8 @@
+# Secrets et données locales : jamais dans Git
+docker/.env
+docker/data/
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+.DS_Store

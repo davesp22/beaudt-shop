@@ -1,0 +1,109 @@
+# Beaud't Nails — boutique WooCommerce sur Synology DS224+
+# Lancement : docker compose --env-file .env up -d   (depuis ce dossier)
+
+name: beaudt
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - ./data/db:/var/lib/mysql
+    networks: [backend]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Cache objet uniquement : pas de persistance, mémoire plafonnée
+    command: ["redis-server", "--save", "", "--appendonly", "no",
+              "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [backend]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${TABLE_PREFIX:-bdt_}
+      WORDPRESS_CONFIG_EXTRA: |
+        /* Derrière le reverse proxy DSM (HTTPS terminé par DSM) */
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+        define('WP_HOME', getenv('SITE_URL'));
+        define('WP_SITEURL', getenv('SITE_URL'));
+        define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT') ?: 'production');
+        /* Sécurité */
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', getenv('FORCE_SSL_ADMIN') === '1');
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('WP_POST_REVISIONS', 10);
+        /* Cache Redis (extension Redis Object Cache) */
+        define('WP_REDIS_HOST', 'redis');
+        define('WP_REDIS_PORT', 6379);
+        define('WP_CACHE_KEY_SALT', 'beaudt_');
+        /* Mémoire PHP */
+        define('WP_MEMORY_LIMIT', '256M');
+      SITE_URL: ${SITE_URL}
+      WP_ENVIRONMENT: ${WP_ENVIRONMENT:-production}
+      FORCE_SSL_ADMIN: ${FORCE_SSL_ADMIN:-0}
+    volumes:
+      - ./data/wordpress:/var/www/html
+      - ./php/beaudt.ini:/usr/local/etc/php/conf.d/beaudt.ini:ro
+      - ./apache/security.conf:/etc/apache2/conf-enabled/beaudt-security.conf:ro
+      # Code maison versionné (thème enfant, extension) : monté en lecture seule
+      - ../wp-content/themes/beaudt:/var/www/html/wp-content/themes/beaudt:ro
+      - ../wp-content/plugins/beaudt-core:/var/www/html/wp-content/plugins/beaudt-core:ro
+    ports:
+      # 127.0.0.1 = seul le reverse proxy DSM y accède.
+      # Pendant la phase privée, mettre l'IP locale du NAS (port NON redirigé par la box).
+      - "${BIND_ADDR:-127.0.0.1}:${HTTP_PORT:-8088}:80"
+    networks: [backend, frontend]
+    security_opt: ["no-new-privileges:true"]
+
+  # Outil d'administration en ligne de commande, lancé à la demande :
+  #   docker compose --env-file .env run --rm wpcli plugin list
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "33:33"
+    depends_on: [db]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${TABLE_PREFIX:-bdt_}
+    volumes:
+      - ./data/wordpress:/var/www/html
+      - ../wp-content/themes/beaudt:/var/www/html/wp-content/themes/beaudt:ro
+      - ../wp-content/plugins/beaudt-core:/var/www/html/wp-content/plugins/beaudt-core:ro
+    networks: [backend, frontend]
+
+networks:
+  # Base de données et cache : aucun accès à internet
+  backend:
+    internal: true
+  # WordPress : sortie internet (mises à jour, emails, paiements futurs)
+  frontend: {}
