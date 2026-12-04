@@ -79,9 +79,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <h2 class="wp-block-heading beaudt-section-title">Nouveautés</h2>
 <!-- /wp:heading -->
 
-<!-- wp:shortcode -->
-[products limit="4" columns="4" orderby="date" order="DESC" visibility="visible"]
-<!-- /wp:shortcode -->
+<!-- wp:beaudt/woo {"shortcode":"products limit=4 columns=4 orderby=date order=DESC visibility=visible"} /-->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
@@ -95,9 +93,7 @@ $img = static fn(string $file): string => esc_url(get_theme_file_uri('assets/ima
 <h2 class="wp-block-heading beaudt-section-title">Les collections</h2>
 <!-- /wp:heading -->
 
-<!-- wp:shortcode -->
-[product_categories number="6" parent="0" columns="3" hide_empty="1"]
-<!-- /wp:shortcode --></div>
+<!-- wp:beaudt/woo {"shortcode":"product_categories number=6 parent=0 columns=3 hide_empty=1"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"beaudt-section beaudt-steps","backgroundColor":"cream","layout":{"type":"constrained","contentSize":"1200px"}} -->
