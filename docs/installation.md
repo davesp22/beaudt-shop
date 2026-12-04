@@ -101,7 +101,8 @@ $W rewrite structure '/%postname%/' && $W rewrite flush
 Puis, dans l'admin (`http://<IP-du-NAS>:8088/wp-admin`) :
 
 1. **WooCommerce > Réglages > Paiements > TWINT (manuel)** : activer, saisir le numéro TWINT et le nom affiché. La méthode reste cachée tant que le numéro est vide.
-2. **Produits > Ajouter** : un produit test, avec les attributs Forme, Longueur, Style et les champs du bloc Beaud't (délai, matériaux, kit, édition limitée).
+2. **Produits de démo** (facultatif) : `$W beaudt demo create` crée 3 collections et 4 produits factices « [DÉMO] » avec images, attributs et champs Beaud't. `$W beaudt demo delete` supprime tout ce qu'il a créé, et seulement ça. Relancer `create` ne crée rien en double.
+   Sinon, **Produits > Ajouter** : un produit test, avec les attributs Forme, Longueur, Style et les champs du bloc Beaud't (délai, matériaux, kit, édition limitée).
 3. **Commande test** depuis un autre navigateur, avec un compte client : la page de remerciement et l'email montrent le montant, le numéro TWINT et la référence `BDT-<n°>`. La commande est « En attente ».
 4. **Mon compte > Mes tailles** : enregistrer des tailles (consentement obligatoire), puis les effacer.
 5. **Commandes** : passer la commande test en « En fabrication », puis « Prête », puis « Expédiée ». Chaque passage envoie un email à la cliente et ajoute une note dans la commande.

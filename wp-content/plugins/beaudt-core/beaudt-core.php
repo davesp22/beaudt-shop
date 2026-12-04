@@ -31,6 +31,9 @@ add_action('plugins_loaded', function () {
     require_once BEAUDT_CORE_DIR . 'includes/customer-sizes.php';
     require_once BEAUDT_CORE_DIR . 'includes/class-twint-gateway.php';
     require_once BEAUDT_CORE_DIR . 'includes/product-fields.php';
+    if (defined('WP_CLI') && WP_CLI) {
+        require_once BEAUDT_CORE_DIR . 'includes/cli-demo.php';
+    }
 
     // Attributs créés une seule fois par version de l'extension.
     if (get_option('beaudt_core_installed') !== BEAUDT_CORE_VERSION) {
