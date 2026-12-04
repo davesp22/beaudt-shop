@@ -327,16 +327,15 @@ class Beaudt_Site_Command
                 . "<!-- wp:html -->\n<div class=\"beaudt-gallery beaudt-gallery-2\"><figure><img src=\"/wp-content/themes/beaudt/assets/images/regard-1.webp\" alt=\"Rehaussement de cils, résultat en gros plan\" loading=\"lazy\"></figure><figure><img src=\"/wp-content/themes/beaudt/assets/images/regard-2.webp\" alt=\"Cils rehaussés et teintés\" loading=\"lazy\"></figure></div>\n<!-- /wp:html -->\n\n"
                 . $this->h('Soins et tarifs')
                 . $this->table([
-                    ['Soin', 'Prix'],
-                    ['Rehaussement de cils', 'CHF 55.-'],
-                    ['Teinture de cils', 'CHF 35.-'],
-                    ['Rehaussement de cils + teinture', 'CHF 65.-'],
-                    ['Rehaussement de cils + soin des cils', 'CHF 65.-'],
+                    ['Soin', 'Durée', 'Prix'],
+                    ['Rehaussement de cils', 'env. 45 min à 1 h', 'CHF 55.-'],
+                    ['Teinture de cils', 'env. 20 à 30 min', 'CHF 35.-'],
+                    ['Rehaussement de cils + teinture', 'env. 1 h à 1 h 15', 'CHF 65.-'],
+                    ['Rehaussement de cils + soin des cils', 'env. 1 h à 1 h 15', 'CHF 65.-'],
                 ])
-                . $this->p('Pour un résultat optimal, viens les yeux démaquillés, sans mascara ni crème.')
+                . $this->p('Durées indicatives. Pour un résultat optimal, viens les yeux démaquillés, sans mascara ni crème.')
                 . $this->h('Prendre rendez-vous')
-                . $this->p('Écris-moi sur WhatsApp ou Instagram en précisant le soin souhaité. Ouvert du lundi au samedi, Rte de Lossy 18A, 1782 Belfaux.')
-                . $this->todo('durée de chaque soin et moyens de paiement sur place.')
+                . $this->p('Écris-moi sur WhatsApp ou Instagram en précisant le soin souhaité. Ouvert du lundi au samedi, Rte de Lossy 18A, 1782 Belfaux. Paiement sur place par TWINT, en espèces ou par QR-facture.')
                 . $this->button('Prendre rendez-vous sur WhatsApp', 'https://wa.me/41791264831?text=' . rawurlencode('Bonjour, je souhaite prendre rendez-vous pour un soin du regard'), true)],
             'livraison-et-retours' => ['Livraison et retours',
                 $this->h('Livraison')
