@@ -30,6 +30,7 @@ add_action('plugins_loaded', function () {
     require_once BEAUDT_CORE_DIR . 'includes/order-statuses.php';
     require_once BEAUDT_CORE_DIR . 'includes/customer-sizes.php';
     require_once BEAUDT_CORE_DIR . 'includes/class-twint-gateway.php';
+    require_once BEAUDT_CORE_DIR . 'includes/class-qrbill-gateway.php';
     require_once BEAUDT_CORE_DIR . 'includes/product-fields.php';
     require_once BEAUDT_CORE_DIR . 'includes/blocks.php';
     if (defined('WP_CLI') && WP_CLI) {
@@ -47,18 +48,20 @@ add_action('plugins_loaded', function () {
 
     add_filter('woocommerce_payment_gateways', function (array $gateways): array {
         $gateways[] = Beaudt_Twint_Gateway::class;
+        $gateways[] = Beaudt_QRBill_Gateway::class;
         return $gateways;
     });
 }, 20);
 
-// Paiement TWINT dans le checkout en blocs (checkout par défaut de WooCommerce).
+// Paiements manuels dans le checkout en blocs (checkout par défaut de WooCommerce).
 add_action('woocommerce_blocks_loaded', function () {
     if (!class_exists(\Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType::class)) {
         return;
     }
-    require_once BEAUDT_CORE_DIR . 'includes/class-twint-blocks.php';
+    require_once BEAUDT_CORE_DIR . 'includes/class-manual-blocks.php';
     add_action('woocommerce_blocks_payment_method_type_registration', function ($registry) {
-        $registry->register(new Beaudt_Twint_Blocks());
+        $registry->register(new Beaudt_Manual_Blocks('beaudt_twint'));
+        $registry->register(new Beaudt_Manual_Blocks('beaudt_qrbill'));
     });
 });
 
