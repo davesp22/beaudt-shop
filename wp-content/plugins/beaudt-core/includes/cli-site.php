@@ -284,6 +284,60 @@ class Beaudt_Site_Command
         return "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"$url\"$target>$label</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n";
     }
 
+    private function measure_card(string $svg, string $title, string $intro, array $steps, string $badge = ''): string
+    {
+        $badge = $badge !== '' ? "<!-- wp:paragraph {\"className\":\"beaudt-measure-badge\"} -->\n<p class=\"beaudt-measure-badge\">$badge</p>\n<!-- /wp:paragraph -->\n\n" : '';
+        $ol = '';
+        foreach ($steps as $step) {
+            $ol .= "<!-- wp:list-item -->\n<li>$step</li>\n<!-- /wp:list-item -->\n\n";
+        }
+        return "<!-- wp:column {\"className\":\"beaudt-measure-card\"} -->\n<div class=\"wp-block-column beaudt-measure-card\">$badge<!-- wp:html -->\n" . self::svg($svg) . "\n<!-- /wp:html -->\n\n"
+            . $this->h($title, 3)
+            . "<!-- wp:paragraph {\"className\":\"beaudt-measure-intro\"} -->\n<p class=\"beaudt-measure-intro\">$intro</p>\n<!-- /wp:paragraph -->\n\n"
+            . "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">" . rtrim($ol) . "</ol>\n<!-- /wp:list --></div>\n<!-- /wp:column -->\n\n";
+    }
+
+    /** Illustrations maison, au trait or et brun (aucune image reprise d'un autre site). */
+    private static function svg(string $name): string
+    {
+        $finger = '<path d="M48 124V62a32 32 0 0 1 64 0v62" fill="#f7ebe0" stroke="#4a3b32" stroke-width="2"/>'
+            . '<rect x="61" y="38" width="38" height="52" rx="19" fill="#fffaf3" stroke="#c59a5a" stroke-width="2.5"/>'
+            . '<path d="M66 50q14-8 28 0" fill="none" stroke="#c59a5a" stroke-width="1.5" opacity=".5"/>';
+        $open = '<svg class="beaudt-measure-svg" viewBox="0 0 160 124" role="img" xmlns="http://www.w3.org/2000/svg"><title>%s</title>';
+        switch ($name) {
+            case 'where':
+                return sprintf($open, 'Mesurer la largeur de l’ongle à l’endroit le plus large')
+                    . $finger
+                    . '<path d="M58 66q22-9 44 0" fill="none" stroke="#c59a5a" stroke-width="3" stroke-linecap="round"/>'
+                    . '<path d="M58 66l6-5M58 66l7 3M102 66l-6-5M102 66l-7 3" stroke="#c59a5a" stroke-width="2.5" stroke-linecap="round"/>'
+                    . '<text x="80" y="22" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" fill="#4a3b32">largeur ✓</text>'
+                    . '<path d="M124 40v48" stroke="#4a3b32" stroke-width="1.5" stroke-dasharray="3 3" opacity=".45"/>'
+                    . '<text x="136" y="68" font-family="Poppins,sans-serif" font-size="10" fill="#4a3b32" opacity=".55">✗</text></svg>';
+            case 'tape':
+                return sprintf($open, 'Scotch posé sur l’ongle avec deux repères au stylo')
+                    . $finger
+                    . '<rect x="34" y="56" width="92" height="20" rx="2" fill="#c59a5a" fill-opacity=".16" stroke="#c59a5a" stroke-dasharray="4 3"/>'
+                    . '<path d="M61 51v30M99 51v30" stroke="#4a3b32" stroke-width="2.5" stroke-linecap="round"/>'
+                    . '<rect x="34" y="102" width="92" height="12" rx="2" fill="#fffaf3" stroke="#4a3b32" stroke-width="1"/>'
+                    . '<path d="M42 102v5M50 102v4M58 102v5M66 102v4M74 102v5M82 102v4M90 102v5M98 102v4M106 102v5M114 102v4" stroke="#4a3b32" stroke-width="1"/></svg>';
+            case 'soft':
+                return sprintf($open, 'Mètre ruban souple qui suit la courbe de l’ongle')
+                    . $finger
+                    . '<path d="M30 76q50-26 100 0" fill="none" stroke="#e9d3a8" stroke-width="12" stroke-linecap="round"/>'
+                    . '<path d="M30 76q50-26 100 0" fill="none" stroke="#4a3b32" stroke-width="5" stroke-dasharray="1 5" opacity=".7"/>'
+                    . '<circle cx="61" cy="67" r="3" fill="#c59a5a"/><circle cx="99" cy="67" r="3" fill="#c59a5a"/></svg>';
+            default:
+                $caps = '';
+                foreach ([0, 2, 4, 6, 8] as $i => $n) {
+                    $w = 30 - $i * 3;
+                    $x = 22 + $i * 25;
+                    $caps .= '<rect x="' . $x . '" y="' . (40 + $i * 4) . '" width="' . $w . '" height="' . (46 - $i * 3) . '" rx="' . ($w / 2) . '" fill="#fffaf3" stroke="#c59a5a" stroke-width="2.5"/>'
+                        . '<text x="' . ($x + $w / 2) . '" y="104" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" fill="#4a3b32">' . $n . '</text>';
+                }
+                return sprintf($open, 'Capsules du kit de tailles, numérotées') . $caps . '</svg>';
+        }
+    }
+
     private function pages(): array
     {
         $wa = 'https://wa.me/41791264831?text=' . rawurlencode('Bonjour, je souhaite un set de Press On Nails sur mesure');
@@ -301,17 +355,51 @@ class Beaudt_Site_Command
                 . $this->todo('prix de départ et délai habituel d’un set sur mesure.')
                 . $this->button('Écrire sur WhatsApp', $wa, true)],
             'guide-des-tailles' => ['Guide des tailles',
-                $this->p('Des ongles bien ajustés tiennent mieux et sont plus confortables. Il faut une taille pour chacun de tes dix ongles.')
-                . $this->h('Mesurer avec du ruban adhésif')
+                $this->p('Des ongles bien ajustés tiennent mieux, durent plus longtemps et sont plus confortables. Il te faut une taille pour chacun de tes dix ongles : deux minutes et un bout de scotch suffisent.')
+                . $this->h('Ce qu’on mesure')
+                . "<!-- wp:columns {\"verticalAlignment\":\"center\",\"className\":\"beaudt-measure-where\"} -->\n<div class=\"wp-block-columns are-vertically-aligned-center beaudt-measure-where\"><!-- wp:column {\"verticalAlignment\":\"center\",\"width\":\"40%\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\" style=\"flex-basis:40%\"><!-- wp:html -->\n" . self::svg('where') . "\n<!-- /wp:html --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {\"verticalAlignment\":\"center\",\"width\":\"60%\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\" style=\"flex-basis:60%\">"
                 . $this->ul([
-                    'Colle un morceau de ruban adhésif transparent sur l’ongle.',
-                    'Marque au stylo les deux bords de l’ongle, à l’endroit le plus large.',
-                    'Décolle le ruban, pose-le sur une règle et note la largeur en millimètres.',
-                    'Recommence pour chaque doigt, main gauche et main droite.',
+                    '<strong>Seulement la largeur</strong> de l’ongle, d’un bord à l’autre. La longueur n’a pas d’importance.',
+                    '<strong>À l’endroit le plus large</strong>, en général vers le milieu de l’ongle, un peu plus près de la base.',
+                    '<strong>En suivant la courbe</strong> de l’ongle, pas en ligne droite par-dessus : c’est la courbe que la capsule devra épouser.',
+                    '<strong>Sur ongles nus</strong> : retire le vernis semi-permanent ou le gel, qui ajoutent de l’épaisseur.',
                 ])
-                . $this->h('Le kit de tailles')
-                . $this->p('Tu peux aussi commander un kit de tailles : tu essaies les ongles et tu notes ceux qui couvrent ton ongle d’un bord à l’autre sans déborder.')
-                . $this->todo('correspondance entre millimètres et tailles 0 à 11 selon les formes utilisées, et lien vers le kit de tailles.')
+                . "</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n\n"
+                . $this->h('Trois façons de mesurer')
+                . "<!-- wp:columns {\"className\":\"beaudt-measure\"} -->\n<div class=\"wp-block-columns beaudt-measure\">"
+                . $this->measure_card('tape', '1. Le scotch', 'La plus simple, avec ce que tu as à la maison.', [
+                    'Colle un morceau de scotch transparent sur l’ongle, bien lisse.',
+                    'Marque au stylo fin les deux bords, à l’endroit le plus large.',
+                    'Décolle-le, pose-le à plat sur une règle et lis l’écart en millimètres.',
+                ], 'Recommandée')
+                . $this->measure_card('soft', '2. Le mètre ruban souple', 'Le mètre de couture, si tu en as un.', [
+                    'Place le zéro sur un bord de l’ongle.',
+                    'Fais suivre le ruban sur la courbe jusqu’à l’autre bord.',
+                    'Lis la largeur en millimètres (1 cm = 10 mm).',
+                ])
+                . $this->measure_card('kit', '3. Le kit de tailles', 'Le plus précis : tu essaies de vraies capsules.', [
+                    'Pose chaque capsule sur ton ongle sans la coller.',
+                    'Garde celle qui couvre l’ongle d’un bord à l’autre sans déborder sur la peau.',
+                    'Note son numéro pour chaque doigt.',
+                ])
+                . "</div>\n<!-- /wp:columns -->\n\n"
+                . $this->h('Les petits secrets d’un bon ajustement', 3)
+                . $this->ul([
+                    'Mesure <strong>les deux mains</strong> : elles sont rarement identiques.',
+                    'Pas de virgule : <strong>arrondis au millimètre supérieur</strong> (13,5 mm → 14 mm).',
+                    '<strong>Entre deux tailles, prends la plus grande</strong> : une capsule un peu large se lime en deux secondes, une capsule trop étroite se décolle.',
+                    'Un doute ? Écris-moi sur WhatsApp avec une photo de ta main à plat, je t’aide à choisir.',
+                ])
+                . $this->h('Note tes mesures', 3)
+                . $this->table([
+                    ['Doigt', 'Main gauche', 'Main droite'],
+                    ['Pouce', '… mm', '… mm'],
+                    ['Index', '… mm', '… mm'],
+                    ['Majeur', '… mm', '… mm'],
+                    ['Annulaire', '… mm', '… mm'],
+                    ['Auriculaire', '… mm', '… mm'],
+                ])
+                . $this->todo('correspondance entre millimètres et tailles de capsules 0 à 9 (largeur de chaque taille du kit utilisé), et lien vers le kit de tailles.')
                 . $this->h('Enregistre tes tailles')
                 . $this->p('Une fois connues, enregistre-les dans <a href="/mon-compte/mes-tailles/">Mon compte › Mes tailles</a> : elles seront utilisées pour toutes tes commandes.')],
             'a-propos' => ['À propos',

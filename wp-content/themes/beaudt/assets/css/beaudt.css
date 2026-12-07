@@ -392,3 +392,18 @@ header.wp-block-template-part { position: sticky; top: -2rem; z-index: 50; }
 .beaudt-regard-card p { margin: 0; color: var(--wp--preset--color--muted); }
 .beaudt-regard-card strong { color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--heading); font-size: 1.15rem; }
 .beaudt-regard-card .wp-block-buttons { margin: 0; }
+
+/* Guide des tailles : comment mesurer */
+.beaudt-measure-svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 0.6rem; }
+.beaudt-measure-where { background: var(--bdt-glass); border: var(--bdt-border); border-radius: var(--bdt-radius); box-shadow: var(--bdt-shadow); padding: 1.4rem 1.6rem; }
+.beaudt-measure-where ul { margin: 0; }
+.beaudt-measure { gap: 1.2rem; align-items: stretch; }
+.beaudt-measure-card { position: relative; background: var(--bdt-glass); border: var(--bdt-border); border-radius: var(--bdt-radius); box-shadow: var(--bdt-shadow); padding: 1.4rem 1.3rem 1rem; transition: transform .35s ease, box-shadow .35s ease; }
+.beaudt-measure-card:hover { transform: translateY(-4px); box-shadow: var(--bdt-shadow-hover); }
+.beaudt-measure-card h3 { margin: 0.2rem 0 0.2rem; font-size: 1.25rem; text-align: center; }
+.beaudt-measure-intro { text-align: center; font-size: 0.92rem; opacity: 0.8; margin: 0 0 0.8rem; }
+.beaudt-measure-card ol { padding-left: 1.2rem; font-size: 0.95rem; }
+.beaudt-measure-card ol li { margin-bottom: 0.35rem; }
+.beaudt-measure-card ol li::marker { color: #c59a5a; font-weight: 700; }
+.beaudt-measure-badge { position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%); margin: 0; background: var(--bdt-gold-grad); color: #4a3b32; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 781px) { .beaudt-measure-where .wp-block-column { flex-basis: 100% !important; } }
