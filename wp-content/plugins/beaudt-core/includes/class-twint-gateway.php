@@ -13,6 +13,7 @@ class Beaudt_Twint_Gateway extends WC_Payment_Gateway
     public string $twint_phone = '';
     public string $twint_name = '';
     public string $instructions = '';
+    public string $twint_qr = '';
 
     public function __construct()
     {
@@ -30,6 +31,7 @@ class Beaudt_Twint_Gateway extends WC_Payment_Gateway
         $this->twint_phone  = (string) $this->get_option('twint_phone');
         $this->twint_name   = (string) $this->get_option('twint_name');
         $this->instructions = (string) $this->get_option('instructions');
+        $this->twint_qr     = (string) $this->get_option('twint_qr');
 
         add_action('woocommerce_update_options_payment_gateways_' . $this->id, [$this, 'process_admin_options']);
         add_action('woocommerce_thankyou_' . $this->id, [$this, 'thankyou_page']);
@@ -65,6 +67,12 @@ class Beaudt_Twint_Gateway extends WC_Payment_Gateway
                 'title'   => __('Nom affiché du bénéficiaire', 'beaudt-core'),
                 'type'    => 'text',
                 'default' => '',
+            ],
+            'twint_qr' => [
+                'title'       => __('Image du code QR TWINT', 'beaudt-core'),
+                'type'        => 'text',
+                'description' => __('Facultatif. Adresse d’une image de la médiathèque (capture du code QR personnel de l’app TWINT), affichée à côté du numéro.', 'beaudt-core'),
+                'default'     => '',
             ],
             'instructions' => [
                 'title'   => __('Instructions complémentaires', 'beaudt-core'),
@@ -138,6 +146,10 @@ class Beaudt_Twint_Gateway extends WC_Payment_Gateway
             esc_html__('Indique la référence %s dans le message du paiement.', 'beaudt-core'),
             '<strong>' . esc_html(self::reference($order)) . '</strong>'
         ) . '</p>';
+        if ($this->twint_qr !== '') {
+            $html .= '<p class="beaudt-twint-qr"><img src="' . esc_url($this->twint_qr) . '" alt="' . esc_attr__('Code QR TWINT', 'beaudt-core') . '" width="220" style="max-width:220px;height:auto;border-radius:12px"><br><small>'
+                . esc_html__('Sur ordinateur, scanne ce code avec l’app TWINT. Sur ton téléphone, utilise plutôt le numéro.', 'beaudt-core') . '</small></p>';
+        }
         if ($this->instructions !== '') {
             $html .= wpautop(wptexturize(esc_html($this->instructions)));
         }

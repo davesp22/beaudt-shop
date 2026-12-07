@@ -423,6 +423,9 @@ class Beaudt_Payments_Command
      * [--email=<email>]
      * : Adresse qui reçoit les notifications de nouvelles commandes.
      *
+     * [--twint-qr=<file>]
+     * : Image (PNG ou JPG) du code QR TWINT, chemin dans le conteneur, ex. /var/www/html/wp-content/uploads/twint-qr.png.
+     *
      * @subcommand setup
      */
     public function setup($args, $assoc): void
@@ -437,6 +440,25 @@ class Beaudt_Payments_Command
         update_option('woocommerce_beaudt_twint_settings', array_merge((array) get_option('woocommerce_beaudt_twint_settings', []), [
             'enabled' => 'yes', 'title' => 'TWINT', 'twint_phone' => $phone, 'twint_name' => $assoc['name'],
         ]));
+        if (!empty($assoc['twint-qr'])) {
+            $file = $assoc['twint-qr'];
+            if (!is_readable($file) || !wp_check_filetype($file)['type'] || !str_starts_with(wp_check_filetype($file)['type'], 'image/')) {
+                WP_CLI::error("Image introuvable ou invalide : $file");
+            }
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+            $tmp = wp_tempnam($file);
+            copy($file, $tmp);
+            $id = media_handle_sideload(['name' => 'twint-qr.' . pathinfo($file, PATHINFO_EXTENSION), 'tmp_name' => $tmp], 0, 'Code QR TWINT');
+            if (is_wp_error($id)) {
+                WP_CLI::error($id->get_error_message());
+            }
+            $settings = (array) get_option('woocommerce_beaudt_twint_settings', []);
+            $settings['twint_qr'] = wp_get_attachment_url($id);
+            update_option('woocommerce_beaudt_twint_settings', $settings);
+            WP_CLI::log('Code QR TWINT ajouté : ' . $settings['twint_qr']);
+        }
         update_option('woocommerce_beaudt_qrbill_settings', array_merge((array) get_option('woocommerce_beaudt_qrbill_settings', []), [
             'enabled' => 'yes', 'title' => 'Virement (QR-facture)', 'iban' => $iban, 'creditor_name' => $assoc['name'],
             'creditor_address' => $assoc['address'], 'creditor_zip' => $assoc['zip'], 'creditor_city' => $assoc['city'],
