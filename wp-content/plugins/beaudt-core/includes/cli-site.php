@@ -71,6 +71,9 @@ class Beaudt_Site_Command
             'woocommerce_allowed_countries'       => 'specific',
             'woocommerce_ship_to_countries'       => '',
             'woocommerce_enable_reviews'          => 'no',
+            // Le site n'est joignable que sur le réseau local : le mode « Bientôt disponible »
+            // de WooCommerce masquerait le panier et la commande aux visiteurs non connectés.
+            'woocommerce_coming_soon'             => 'no',
             // Adresses du compte cliente et du paiement en français
             'woocommerce_myaccount_orders_endpoint'          => 'commandes',
             'woocommerce_myaccount_view_order_endpoint'      => 'commande',
