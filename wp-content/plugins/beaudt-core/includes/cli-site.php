@@ -343,13 +343,28 @@ class Beaudt_Site_Command
                 . $this->todo('délai d’acheminement habituel de La Poste et envoi suivi ou non.')
                 . $this->h('Délais de fabrication')
                 . $this->p('Chaque set est fabriqué à la main après réception du paiement. Le délai est indiqué sur chaque produit.')
-                . $this->h('Retours')
-                . $this->todo('conditions de retour et d’échange, en particulier pour les sets sur mesure et pour des raisons d’hygiène.')],
+                . $this->h('Retours et échanges')
+                . $this->p('Tu as changé d’avis ? Tu peux retourner ou échanger un set de la collection dans les <strong>14 jours</strong> suivant sa réception, à condition qu’il puisse être revendu : <strong>jamais posé ni collé</strong>, complet, dans son emballage d’origine intact.')
+                . $this->ul([
+                    '<strong>Préviens-moi d’abord</strong> par WhatsApp ou par e-mail, avec ton numéro de commande.',
+                    '<strong>Retour par la poste</strong> : les frais de renvoi sont à ta charge. Envoie le colis bien protégé, idéalement avec suivi.',
+                    '<strong>Retour gratuit</strong> : tu peux aussi le déposer à Belfaux, sur rendez-vous.',
+                    '<strong>Remboursement</strong> sous 10 jours après réception et contrôle du set, par TWINT ou virement. Les frais d’envoi d’origine sont offerts et ne sont donc pas remboursés.',
+                    '<strong>Échange</strong> contre un autre set ou une autre taille, selon disponibilité.',
+                ])
+                . $this->h('Ce qui ne peut pas être repris')
+                . $this->ul([
+                    'Les créations sur mesure et les sets fabriqués à tes tailles.',
+                    'Les sets posés, collés ou dont l’emballage a été ouvert, pour des raisons d’hygiène.',
+                    'Les kits de tailles utilisés.',
+                ])
+                . $this->h('Colis abîmé ou erreur de ma part')
+                . $this->p('Si ton set arrive abîmé ou ne correspond pas à ta commande, envoie-moi une photo dans les 48 heures : je le remplace ou te rembourse, et les frais de renvoi sont pour moi.')],
             'conditions-generales-de-vente' => ['Conditions générales de vente',
                 $this->todo('conditions générales de vente (commande, prix, paiement TWINT, QR-facture ou espèces au retrait, fabrication, livraison, retours, garantie, droit applicable). À faire relire avant l’ouverture.')],
             'mentions-legales' => ['Mentions légales',
                 $this->h('Éditeur du site')
-                . $this->p('Beaud’t, Tiphaine Beaud<br>Rte de Lossy 18A, 1782 Belfaux, Suisse<br>Téléphone : +41 79 126 48 31<br>E-mail : tiphaine.beaud@hotmail.ch')
+                . $this->p('Beaud’t, Tiphaine Beaud<br>Rte de Lossy 18A, 1782 Belfaux, Suisse<br>Téléphone : +41 79 126 48 31<br>E-mail : tiphaine.beaud@hotmail.com')
                 . $this->h('Hébergement')
                 . $this->p('Serveur Synology auto-hébergé, Rte de Lossy 18A, 1782 Belfaux, Suisse.')
                 . $this->h('Propriété intellectuelle')
@@ -371,3 +386,68 @@ class Beaudt_Site_Command
 }
 
 WP_CLI::add_command('beaudt site', Beaudt_Site_Command::class);
+
+
+/**
+ * Coordonnées de paiement (TWINT et QR-facture), sans les écrire dans le code du dépôt.
+ *   wp beaudt payments setup --name="…" --twint="079…" --iban="CH…" --address="…" --zip=… --city=… [--email=…]
+ */
+class Beaudt_Payments_Command
+{
+    /**
+     * Active TWINT et la QR-facture avec les coordonnées de la bénéficiaire.
+     *
+     * ## OPTIONS
+     *
+     * --name=<name>
+     * : Titulaire du compte et nom affiché pour TWINT.
+     *
+     * --twint=<phone>
+     * : Numéro de téléphone lié à TWINT.
+     *
+     * --iban=<iban>
+     * : IBAN suisse pour la QR-facture.
+     *
+     * --address=<address>
+     * : Rue et numéro.
+     *
+     * --zip=<zip>
+     * : NPA.
+     *
+     * --city=<city>
+     * : Localité.
+     *
+     * [--email=<email>]
+     * : Adresse qui reçoit les notifications de nouvelles commandes.
+     *
+     * @subcommand setup
+     */
+    public function setup($args, $assoc): void
+    {
+        $iban = strtoupper(str_replace(' ', '', $assoc['iban']));
+        if (!Beaudt_QRBill_Gateway::valid_iban($iban)) {
+            WP_CLI::error('IBAN invalide.');
+        }
+        $digits = preg_replace('/\D/', '', $assoc['twint']);
+        $phone  = strlen($digits) === 10 ? substr($digits, 0, 3) . ' ' . substr($digits, 3, 3) . ' ' . substr($digits, 6, 2) . ' ' . substr($digits, 8) : $assoc['twint'];
+
+        update_option('woocommerce_beaudt_twint_settings', array_merge((array) get_option('woocommerce_beaudt_twint_settings', []), [
+            'enabled' => 'yes', 'title' => 'TWINT', 'twint_phone' => $phone, 'twint_name' => $assoc['name'],
+        ]));
+        update_option('woocommerce_beaudt_qrbill_settings', array_merge((array) get_option('woocommerce_beaudt_qrbill_settings', []), [
+            'enabled' => 'yes', 'title' => 'Virement (QR-facture)', 'iban' => $iban, 'creditor_name' => $assoc['name'],
+            'creditor_address' => $assoc['address'], 'creditor_zip' => $assoc['zip'], 'creditor_city' => $assoc['city'],
+        ]));
+        WP_CLI::log("TWINT activé : $phone ({$assoc['name']}).");
+        WP_CLI::log('QR-facture activée : ' . Beaudt_QRBill_Gateway::format_iban($iban) . (Beaudt_QRBill_Gateway::is_qr_iban($iban) ? ' (QR-IBAN)' : ' (référence RF)') . '.');
+
+        if (!empty($assoc['email']) && is_email($assoc['email'])) {
+            update_option('woocommerce_new_order_settings', array_merge((array) get_option('woocommerce_new_order_settings', []), ['enabled' => 'yes', 'recipient' => $assoc['email']]));
+            update_option('woocommerce_email_from_name', get_bloginfo('name'));
+            WP_CLI::log("Notifications de commande envoyées à {$assoc['email']}.");
+        }
+        WP_CLI::success('Paiements configurés. Fais une commande test pour vérifier.');
+    }
+}
+
+WP_CLI::add_command('beaudt payments', Beaudt_Payments_Command::class);
