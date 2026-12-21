@@ -124,6 +124,10 @@ Après chaque `git pull` qui touche au thème, vide le cache : `$W cache flush` 
 
 Les passages encadrés en jaune « À compléter » sont à remplacer avant l'ouverture (Pages > Modifier). L'en-tête, le pied de page et l'accueil viennent du thème, dans le dépôt.
 
+### Taille d'ongles à la commande
+
+La page de commande demande « Taille d'ongles » (obligatoire) : XS à L, taille de chaque doigt, « Je ne sais pas, contacte-moi », ou les tailles du compte si la cliente les a enregistrées. La réponse s'affiche dans la commande, ligne « Tailles d'ongles ». Fonctionne avec la page de commande en blocs, celle installée par défaut.
+
 ### Cadrage des photos de la boutique
 
 Les vignettes montrent la photo dans un cadre 5:4. Une photo large est calée à droite automatiquement (les fleurs du support sont à gauche), les autres sont centrées. Pour changer une photo : Médias > la photo > « Cadrage en boutique ».

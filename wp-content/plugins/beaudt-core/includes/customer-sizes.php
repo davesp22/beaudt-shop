@@ -8,6 +8,8 @@ defined('ABSPATH') || exit;
 
 const BEAUDT_SIZES_META   = '_beaudt_nail_sizes';
 const BEAUDT_CONSENT_META = '_beaudt_sizes_consent';
+const BEAUDT_SIZE_FIELD    = 'beaudt/taille';
+const BEAUDT_FINGERS_FIELD = 'beaudt/tailles-doigts';
 
 function beaudt_fingers(): array
 {
@@ -168,21 +170,89 @@ add_action('beaudt_copy_sizes', function (WC_Order $order) {
     if ($order->get_meta('_beaudt_sizes_summary')) {
         return;
     }
-    $user_id = $order->get_customer_id();
-    if ($user_id && get_user_meta($user_id, BEAUDT_CONSENT_META, true)) {
-        $summary = beaudt_sizes_summary(beaudt_get_sizes($user_id));
-        if ($summary !== '') {
-            $order->update_meta_data('_beaudt_sizes_summary', $summary);
-            $order->save();
-        }
+    $summary = beaudt_order_sizes_summary($order);
+    if ($summary !== '') {
+        $order->update_meta_data('_beaudt_sizes_summary', $summary);
+        $order->save();
     }
+});
+
+/** Tailles d'une commande : d'abord la réponse donnée à la commande, sinon les tailles du compte. */
+function beaudt_order_sizes_summary(WC_Order $order): string
+{
+    $choice  = (string) $order->get_meta('_wc_other/' . BEAUDT_SIZE_FIELD);
+    $user_id = $order->get_customer_id();
+    $account = $user_id && get_user_meta($user_id, BEAUDT_CONSENT_META, true)
+        ? beaudt_sizes_summary(beaudt_get_sizes($user_id))
+        : '';
+    return match ($choice) {
+        'XS', 'S', 'M', 'L' => sprintf(__('Standard %s', 'beaudt-core'), $choice),
+        'doigts'  => (string) $order->get_meta('_wc_other/' . BEAUDT_FINGERS_FIELD),
+        'inconnu' => __('à voir avec la cliente (elle ne connaît pas sa taille)', 'beaudt-core'),
+        default   => $account,
+    };
+}
+
+function beaudt_user_has_sizes(int $user_id): bool
+{
+    return $user_id && get_user_meta($user_id, BEAUDT_CONSENT_META, true)
+        && beaudt_sizes_summary(beaudt_get_sizes($user_id)) !== '';
+}
+
+// Question « Ta taille d'ongles » sur la page de commande (checkout en blocs), avec ou sans compte.
+add_action('woocommerce_init', function () {
+    if (!function_exists('woocommerce_register_additional_checkout_field')) {
+        return;
+    }
+    $options = [];
+    // Hors boutique (admin, tâches planifiées), l'option reste connue pour afficher les anciennes commandes.
+    if (is_admin() || wp_doing_cron() || beaudt_user_has_sizes(get_current_user_id())) {
+        $options[] = ['value' => 'compte', 'label' => __('Mes tailles enregistrées dans mon compte', 'beaudt-core')];
+    }
+    foreach (array_filter(beaudt_standard_sizes(), fn($k) => $k !== '', ARRAY_FILTER_USE_KEY) as $value => $label) {
+        $options[] = ['value' => $value, 'label' => $label];
+    }
+    $options[] = ['value' => 'doigts', 'label' => __('Je note la taille de chaque doigt', 'beaudt-core')];
+    $options[] = ['value' => 'inconnu', 'label' => __('Je ne sais pas, contacte-moi', 'beaudt-core')];
+
+    woocommerce_register_additional_checkout_field([
+        'id'       => BEAUDT_SIZE_FIELD,
+        'label'    => __('Taille d’ongles', 'beaudt-core'),
+        'placeholder' => __('Choisis ta taille d’ongles', 'beaudt-core'),
+        'location' => 'order',
+        'type'     => 'select',
+        'required' => true,
+        'options'  => $options,
+    ]);
+
+    // Affiché et obligatoire seulement si la cliente veut noter ses dix tailles.
+    $choice_is = fn(array $rule): array => [
+        'type'       => 'object',
+        'properties' => ['checkout' => ['type' => 'object', 'properties' => [
+            'additional_fields' => ['type' => 'object', 'properties' => [BEAUDT_SIZE_FIELD => $rule], 'required' => [BEAUDT_SIZE_FIELD]],
+        ]]],
+    ];
+    woocommerce_register_additional_checkout_field([
+        'id'         => BEAUDT_FINGERS_FIELD,
+        'label'      => __('Du pouce à l’auriculaire, gauche / droite', 'beaudt-core'),
+        'location'   => 'order',
+        'type'       => 'text',
+        'attributes' => ['maxLength' => 80],
+        'required'   => $choice_is(['const' => 'doigts']),
+        'hidden'     => ['not' => $choice_is(['const' => 'doigts'])],
+    ]);
+});
+
+// Cliente qui a déjà enregistré ses tailles : ce choix est présélectionné.
+add_filter('woocommerce_get_default_value_for_' . BEAUDT_SIZE_FIELD, function ($value) {
+    return $value ?: (beaudt_user_has_sizes(get_current_user_id()) ? 'compte' : $value);
 });
 
 // Affichage dans la fiche commande de l'admin.
 add_action('woocommerce_admin_order_data_after_billing_address', function (WC_Order $order) {
     $summary = $order->get_meta('_beaudt_sizes_summary');
-    if (!$summary && $order->get_customer_id()) {
-        $summary = beaudt_sizes_summary(beaudt_get_sizes($order->get_customer_id()));
+    if (!$summary) {
+        $summary = beaudt_order_sizes_summary($order);
     }
     echo '<p><strong>' . esc_html__('Tailles d\'ongles :', 'beaudt-core') . '</strong><br>'
         . ($summary ? esc_html($summary) : esc_html__('non renseignées', 'beaudt-core')) . '</p>';
