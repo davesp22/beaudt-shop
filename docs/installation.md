@@ -124,6 +124,10 @@ Après chaque `git pull` qui touche au thème, vide le cache : `$W cache flush` 
 
 Les passages encadrés en jaune « À compléter » sont à remplacer avant l'ouverture (Pages > Modifier). L'en-tête, le pied de page et l'accueil viennent du thème, dans le dépôt.
 
+### Cadrage des photos de la boutique
+
+Les vignettes montrent la photo dans un cadre 5:4. Une photo large est calée à droite automatiquement (les fleurs du support sont à gauche), les autres sont centrées. Pour changer une photo : Médias > la photo > « Cadrage en boutique ».
+
 ## 6. Sauvegardes
 
 Voir [sauvegardes.md](sauvegardes.md). À mettre en place **avant** toute mise en ligne.

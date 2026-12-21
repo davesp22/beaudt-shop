@@ -212,9 +212,12 @@ header.wp-block-template-part { position: sticky; top: -2rem; z-index: 50; }
   transform: translateY(-6px); box-shadow: var(--bdt-shadow-hover); border-color: var(--wp--preset--color--gold);
 }
 .woocommerce ul.products li.product img, .wc-block-product-template img {
-  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 5 / 4 !important; object-fit: cover;
   border-radius: 12px; margin: 0 0 0.9rem !important; background: var(--wp--preset--color--cream);
 }
+/* Cadrage choisi par photo (functions.php) : le set reste entier dans le cadre. */
+.woocommerce ul.products li.product img.bdt-cadre-gauche, .wc-block-product-template img.bdt-cadre-gauche { object-position: 0% 50% !important; }
+.woocommerce ul.products li.product img.bdt-cadre-droite, .wc-block-product-template img.bdt-cadre-droite { object-position: 100% 50% !important; }
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
 .woocommerce ul.products li.product .woocommerce-loop-category__title,
 .wc-block-product-template .wp-block-post-title {
