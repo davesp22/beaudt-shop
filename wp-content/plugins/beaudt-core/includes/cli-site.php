@@ -3,6 +3,7 @@
  * Mise en place du site : pages en français, adresses propres, réglages suisses, nettoyage.
  *   wp beaudt site setup              (sans risque à relancer)
  *   wp beaudt site setup --reset-pages (réécrit le contenu des pages créées par cette commande)
+ *   wp beaudt site legal              (publie seulement les pages légales et la case CGV)
  * Ne touche jamais au contenu d'une page que tu as créée ou modifiée toi-même,
  * et met le contenu par défaut de WordPress à la corbeille (récupérable), sans le supprimer.
  */
@@ -48,6 +49,63 @@ class Beaudt_Site_Command
         // Redis garde en cache la liste des modèles du thème : on la vide pour voir l'accueil à jour.
         wp_cache_flush();
         WP_CLI::success('Site en place. Ouvre la page d’accueil pour vérifier.');
+    }
+
+    /**
+     * Publie les pages légales (CGV, confidentialité, livraison et retours), sans toucher aux autres pages.
+     * L'ancien texte reste dans les révisions de chaque page. Ajoute la case CGV à la commande.
+     *
+     * @subcommand legal
+     */
+    public function legal(): void
+    {
+        $pages = $this->pages();
+        foreach (['conditions-generales-de-vente', 'livraison-et-retours'] as $slug) {
+            [$title, $content] = $pages[$slug];
+            $id = $this->publish_page($slug, $title, $content);
+            if ($slug === 'conditions-generales-de-vente' && $id) {
+                update_option('woocommerce_terms_page_id', $id);
+            }
+        }
+        $id = $this->publish_page('politique-de-confidentialite', 'Politique de confidentialité', $this->privacy_content());
+        if ($id) {
+            update_option('wp_page_for_privacy_policy', $id);
+        }
+        // Le suivi de provenance des commandes pose des cookies de mesure : la page dit qu'il n'y en a pas.
+        update_option('woocommerce_feature_order_attribution_enabled', 'no');
+        $this->terms_checkbox();
+        wp_cache_flush();
+        WP_CLI::success('Pages légales publiées.');
+    }
+
+    private function publish_page(string $slug, string $title, string $content): int
+    {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if (!$page) {
+            return $this->upsert_page($slug, $title, $content, false);
+        }
+        // wp_update_post attend un contenu échappé.
+        $id = wp_update_post(wp_slash(['ID' => $page->ID, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish']), true);
+        if (is_wp_error($id)) {
+            WP_CLI::warning("$title : " . $id->get_error_message());
+            return 0;
+        }
+        WP_CLI::log("Page mise à jour : $title");
+        return (int) $id;
+    }
+
+    /** Case obligatoire « J'ai lu les CGV » dans la page de commande en blocs. */
+    private function terms_checkbox(): void
+    {
+        $page = get_post(wc_get_page_id('checkout'));
+        $plain = '<!-- wp:woocommerce/checkout-terms-block -->';
+        if ($page && str_contains($page->post_content, $plain)) {
+            $content = str_replace($plain, '<!-- wp:woocommerce/checkout-terms-block {"checkbox":true} -->', $page->post_content);
+            wp_update_post(wp_slash(['ID' => $page->ID, 'post_content' => $content]));
+            WP_CLI::log('Case CGV ajoutée à la page de commande.');
+        } elseif (!$page || !str_contains($page->post_content, '"checkbox":true')) {
+            WP_CLI::warning('Case CGV non ajoutée : ouvre Pages > Commande et coche l’option du bloc « Conditions ».');
+        }
     }
 
     private function settings(): void
@@ -445,14 +503,36 @@ class Beaudt_Site_Command
                 ])
                 . $this->h('Ce qui ne peut pas être repris')
                 . $this->ul([
-                    'Les créations sur mesure et les sets fabriqués à tes tailles.',
+                    'Les créations sur mesure et les sets préparés avec une taille par doigt.',
                     'Les sets posés, collés ou dont l’emballage a été ouvert, pour des raisons d’hygiène.',
                     'Les kits de tailles utilisés.',
                 ])
                 . $this->h('Colis abîmé ou erreur de ma part')
-                . $this->p('Si ton set arrive abîmé ou ne correspond pas à ta commande, envoie-moi une photo dans les 48 heures : je le remplace ou te rembourse, et les frais de renvoi sont pour moi.')],
+                . $this->p('Si ton set arrive abîmé ou ne correspond pas à ta commande, envoie-moi une photo, si possible dans les 48 heures : je le remplace ou te rembourse, et les frais de renvoi sont pour moi.')],
             'conditions-generales-de-vente' => ['Conditions générales de vente',
-                $this->todo('conditions générales de vente (commande, prix, paiement TWINT, QR-facture ou espèces au retrait, fabrication, livraison, retours, garantie, droit applicable). À faire relire avant l’ouverture.')],
+                $this->h('1. Qui vend')
+                . $this->p('La boutique Beaud’t Nails est tenue par Tiphaine Beaud, Rte de Lossy 18A, 1782 Belfaux, Suisse. Contact : <a href="mailto:tiphaine.beaud@hotmail.com">tiphaine.beaud@hotmail.com</a> ou +41 79 126 48 31. Ces conditions s’appliquent à toute commande passée sur la boutique, livrée en Suisse ou retirée à Belfaux.')
+                . $this->h('2. Produits')
+                . $this->p('Chaque set est peint à la main. De légères différences avec les photos sont normales et ne sont pas des défauts. Les couleurs peuvent varier selon ton écran.')
+                . $this->h('3. Prix')
+                . $this->p('Les prix sont en francs suisses (CHF). La livraison par La Poste en Suisse est comprise. Le prix valable est celui affiché au moment de ta commande.')
+                . $this->h('4. Commande')
+                . $this->p('Tu choisis ton set, tu indiques ta taille d’ongles et tu valides ta commande. Tu reçois ensuite un e-mail de confirmation. Vérifie bien ta taille : le set est préparé selon ce que tu as indiqué. Si un set n’est plus disponible, je te préviens et te rembourse ce que tu as déjà payé.')
+                . $this->h('5. Paiement')
+                . $this->p('Tu peux payer par TWINT, par QR-facture, ou en espèces au retrait à Belfaux. Pour TWINT et la QR-facture, indique la référence de ta commande : la fabrication commence quand le paiement est reçu. Sans paiement dans les <strong>7 jours</strong>, la commande peut être annulée.')
+                . $this->h('6. Fabrication et livraison')
+                . $this->p('Le délai de fabrication est indiqué sur chaque produit ou convenu avec toi. Les envois se font uniquement en Suisse. Si un retard survient, je te préviens. Le retrait à Belfaux est gratuit, sur rendez-vous.')
+                . $this->h('7. Retours et échanges')
+                . $this->p('Tu peux retourner ou échanger un set de la collection dans les <strong>14 jours</strong> après sa réception, s’il n’a jamais été posé ni collé et si son emballage d’origine est intact. Les frais de renvoi sont à ta charge, ou tu le déposes gratuitement à Belfaux. Les créations sur mesure, les sets préparés avec une taille par doigt et les kits de tailles utilisés ne sont pas repris. Le détail est sur la page <a href="/livraison-et-retours/">Livraison et retours</a>.')
+                . $this->h('8. Colis abîmé, erreur ou défaut')
+                . $this->p('Si ton set arrive abîmé ou ne correspond pas à ta commande, envoie-moi une photo, si possible dans les 48 heures. Je le remplace ou te rembourse, et les frais de renvoi sont pour moi. La garantie légale de deux ans pour les défauts s’applique. Elle ne couvre pas l’usure normale ni une pose ou un retrait mal faits.')
+                . $this->h('9. Pose et précautions')
+                . $this->p('Suis les conseils de pose et de retrait. N’utilise pas les ongles ni la colle sur un ongle abîmé ou une peau irritée, ou si tu es allergique à l’un des composants. En cas de réaction, retire le set et consulte un médecin.')
+                . $this->h('10. Données personnelles')
+                . $this->p('L’usage de tes données est expliqué dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.')
+                . $this->h('11. Droit applicable')
+                . $this->p('Le droit suisse s’applique. En cas de désaccord, écris-moi d’abord : on cherche une solution ensemble. Sinon, les tribunaux désignés par la loi sont compétents.')
+                . $this->p('La version applicable est celle publiée au moment de ta commande.')],
             'mentions-legales' => ['Mentions légales',
                 $this->h('Éditeur du site')
                 . $this->p('Beaud’t, Tiphaine Beaud<br>Rte de Lossy 18A, 1782 Belfaux, Suisse<br>Téléphone : +41 79 126 48 31<br>E-mail : tiphaine.beaud@hotmail.com')
@@ -465,14 +545,27 @@ class Beaudt_Site_Command
 
     private function privacy_content(): string
     {
-        return $this->p('Cette page explique quelles données sont collectées sur la boutique et pourquoi.')
+        return $this->h('Responsable')
+            . $this->p('Tiphaine Beaud, Rte de Lossy 18A, 1782 Belfaux, <a href="mailto:tiphaine.beaud@hotmail.com">tiphaine.beaud@hotmail.com</a>, est responsable de tes données. La loi fédérale sur la protection des données (LPD) s’applique.')
+            . $this->h('Données utilisées et raisons')
             . $this->ul([
-                'Commandes : nom, adresses, e-mail et téléphone servent uniquement à traiter et livrer ta commande.',
-                'Tailles d’ongles : enregistrées dans ton compte seulement si tu y consens ; tu peux les effacer à tout moment dans Mon compte › Mes tailles.',
-                'Paiement : TWINT, QR-facture ou espèces au retrait ; aucune donnée bancaire n’est saisie sur le site.',
-                'Aucun outil publicitaire ni de mesure d’audience tiers.',
+                '<strong>Nom, adresse, e-mail, téléphone, contenu de la commande</strong> : préparer et livrer ta commande, te répondre.',
+                '<strong>Taille d’ongles donnée à la commande</strong> : préparer ton set.',
+                '<strong>Tailles enregistrées dans ton compte, avec ton accord</strong> : les reprendre à ta prochaine commande. Tu peux les effacer dans Mon compte › Mes tailles.',
+                '<strong>Référence et réception du paiement</strong> : vérifier que la commande est payée.',
+                '<strong>Données techniques, comme l’adresse IP</strong> : faire fonctionner et protéger le site.',
             ])
-            . $this->todo('durée de conservation, cookies techniques de la boutique (panier, session), droits d’accès et de suppression selon la LPD suisse, contact.');
+            . $this->p('Aucune donnée bancaire n’est saisie sur le site.')
+            . $this->h('Qui les reçoit')
+            . $this->p('Tes données ne sont jamais vendues. La Poste reçoit ton nom et ton adresse pour la livraison. La banque ou TWINT traite ton paiement, et le fournisseur d’e-mail transmet les messages de commande. Si tu m’écris par WhatsApp ou Instagram, Meta traite aussi ton message selon ses propres règles, y compris à l’étranger.')
+            . $this->h('Où et combien de temps')
+            . $this->p('Le site est hébergé sur un serveur à Belfaux. Les commandes et pièces comptables sont gardées dix ans. Ton compte et tes tailles sont gardés jusqu’à ce que tu les supprimes ou me demandes de le faire.')
+            . $this->h('Cookies')
+            . $this->p('Le site utilise seulement les cookies nécessaires au panier, à la commande et à la connexion à ton compte. Il n’y a ni publicité ni mesure d’audience.')
+            . $this->h('Tes droits')
+            . $this->p('Tu peux demander quelles données j’ai sur toi, les faire corriger ou effacer, ou en recevoir une copie. Écris à <a href="mailto:tiphaine.beaud@hotmail.com">tiphaine.beaud@hotmail.com</a>. Certaines données de commande doivent être conservées par obligation légale. Tu peux aussi t’adresser au Préposé fédéral à la protection des données (PFPDT).')
+            . $this->h('Sécurité')
+            . $this->p('L’accès à l’administration est limité et protégé par mot de passe. La connexion au site est chiffrée.');
     }
 }
 
