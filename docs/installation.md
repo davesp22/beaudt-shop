@@ -124,6 +124,10 @@ Après chaque `git pull` qui touche au thème, vide le cache : `$W cache flush` 
 
 Les passages encadrés en jaune « À compléter » sont à remplacer avant l'ouverture (Pages > Modifier). L'en-tête, le pied de page et l'accueil viennent du thème, dans le dépôt.
 
+### Pages légales
+
+`$W beaudt site legal` publie les CGV, la confidentialité et la page Livraison et retours, ajoute la case CGV à la commande et coupe le suivi de provenance des commandes. Les autres pages ne changent pas. L'ancien texte reste dans les révisions de chaque page. Relancer la commande remplace les retouches faites sur ces trois pages dans l'admin.
+
 ### Taille d'ongles à la commande
 
 La page de commande demande « Taille d'ongles » (obligatoire) : XS à L, taille de chaque doigt, « Je ne sais pas, contacte-moi », ou les tailles du compte si la cliente les a enregistrées. La réponse s'affiche dans la commande, ligne « Tailles d'ongles ». Fonctionne avec la page de commande en blocs, celle installée par défaut.
