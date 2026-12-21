@@ -88,3 +88,59 @@ add_action('wp_head', function () {
 add_filter('hooked_block_types', function ($hooked, $position, $anchor, $context) {
     return array_values(array_diff($hooked, ['woocommerce/customer-account']));
 }, 20, 4);
+
+// Vignettes de la boutique : jamais recadrées par WooCommerce, le cadre est géré en CSS.
+add_filter('woocommerce_get_image_size_thumbnail', function () {
+    return ['width' => 600, 'height' => '', 'crop' => 0];
+});
+
+/**
+ * Cadrage d'une photo dans les vignettes : 'gauche', 'centre' ou 'droite'.
+ * Sans choix dans la médiathèque, une photo large est calée à droite : le support
+ * photo de l'atelier a ses fleurs à gauche et les ongles à droite.
+ */
+function beaudt_photo_framing(int $attachment_id): string {
+    $choice = get_post_meta($attachment_id, '_beaudt_cadrage', true);
+    if (in_array($choice, ['gauche', 'centre', 'droite'], true)) {
+        return $choice;
+    }
+    $meta = wp_get_attachment_metadata($attachment_id);
+    $wide = !empty($meta['width']) && !empty($meta['height']) && $meta['width'] / $meta['height'] > 1.3;
+    return $wide ? 'droite' : 'centre';
+}
+
+add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment) {
+    $attr['class'] = trim(($attr['class'] ?? '') . ' bdt-cadre-' . beaudt_photo_framing((int) $attachment->ID));
+    return $attr;
+}, 10, 2);
+
+// Réglage « Cadrage en boutique » dans la fiche de chaque photo (médiathèque).
+add_filter('attachment_fields_to_edit', function ($fields, $post) {
+    if (!wp_attachment_is_image($post->ID)) {
+        return $fields;
+    }
+    $current = get_post_meta($post->ID, '_beaudt_cadrage', true);
+    $options = '';
+    foreach (['' => 'Automatique', 'gauche' => 'À gauche', 'centre' => 'Au centre', 'droite' => 'À droite'] as $value => $label) {
+        $options .= sprintf('<option value="%s"%s>%s</option>', esc_attr($value), selected($current, $value, false), esc_html($label));
+    }
+    $fields['beaudt_cadrage'] = [
+        'label' => 'Cadrage en boutique',
+        'input' => 'html',
+        'html'  => sprintf('<select name="attachments[%1$d][beaudt_cadrage]" id="attachments-%1$d-beaudt_cadrage">%2$s</select>', $post->ID, $options),
+        'helps' => 'Côté de la photo où se trouvent les ongles.',
+    ];
+    return $fields;
+}, 10, 2);
+
+add_filter('attachment_fields_to_save', function ($post, $data) {
+    if (isset($data['beaudt_cadrage'])) {
+        $choice = sanitize_key($data['beaudt_cadrage']);
+        if (in_array($choice, ['gauche', 'centre', 'droite'], true)) {
+            update_post_meta($post['ID'], '_beaudt_cadrage', $choice);
+        } else {
+            delete_post_meta($post['ID'], '_beaudt_cadrage');
+        }
+    }
+    return $post;
+}, 10, 2);
